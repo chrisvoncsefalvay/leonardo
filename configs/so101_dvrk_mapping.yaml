@@ -1,0 +1,299 @@
+scene:
+  usd: ../scenes/dvrk_bimanual_psm_needle_phantom.usda
+  psm_material_mode: chromatic_overlay
+  robots:
+    left:
+      prim: /World/Robots/PSM_Left/PSM1
+      source_asset: ../assets/PSM1.usd
+    right:
+      prim: /World/Robots/PSM_Right/PSM2
+      source_asset: ../assets/PSM2.usd
+  task_assets:
+    phantom: /World/Task/Phantom
+    ground_plane: /World/Task/GroundPlane
+    needle_thread: /World/Task/NeedleThread
+    spare_needle: /World/Task/SpareNeedle
+    workflow: /World/Task/SutureWorkflow
+
+task_scenes:
+  - id: suture
+    label: Suturing phantom
+    usd: ../scenes/dvrk_bimanual_psm_needle_phantom.usda
+    runtime_grasp: true
+    suture_runtime: true
+    grasp_roots:
+      - /World/Task/NeedleThread
+  - id: pick_place
+    label: Pick and place
+    usd: ../scenes/dvrk_bimanual_pick_place_small.usda
+    runtime_grasp: true
+    suture_runtime: false
+    task_root: /World/Task/TrainingObjects
+    grasp_roots:
+      - /World/Task/TrainingObjects
+  - id: pegboard
+    label: Pegboard transfer
+    usd: ../scenes/dvrk_bimanual_pegboard.usda
+    runtime_grasp: true
+    suture_runtime: false
+    task_root: /World/Task/TrainingObjects
+    grasp_roots:
+      - /World/Task/TrainingObjects
+  - id: hook_peg_place
+    label: Hook peg pick/place
+    usd: ../scenes/dvrk_bimanual_hook_peg_place.usda
+    runtime_grasp: true
+    suture_runtime: false
+    task_root: /World/Task/TrainingObjects
+    grasp_roots:
+      - /World/Task/TrainingObjects
+  - id: band_stretch
+    label: Rubber band stretch
+    usd: ../scenes/dvrk_bimanual_rubber_band_pegs.usda
+    runtime_grasp: true
+    suture_runtime: false
+    task_root: /World/Task/TrainingObjects
+    grasp_roots:
+      - /World/Task/TrainingObjects
+
+suture_task:
+  phases:
+    - needle_pickup
+    - handoff
+    - needle_throw
+    - pull_through
+    - knot_tie
+  runtime_grasp:
+    # SO-101 gripper values are normalized 0=closed, 100=open.
+    close_threshold: 30.0
+    release_threshold: 55.0
+    distance_threshold_m: 0.025
+    needle_roots:
+      - /World/Task/NeedleThread
+  stitch_runtime:
+    # Runtime-only stitch anchors are authored under /World/Task/RuntimeStitches.
+    # They link the particle thread to deformable phantom actors once the held
+    # needle performs a puncture-window transition through insertion/exit frames.
+    event_mode: puncture_window
+    required_held_side: right
+    lateral_threshold_m: 0.018
+    surface_proximity_m: 0.015
+    insertion_requires_descent: true
+    descent_epsilon_m: 0.001
+    min_exit_travel_m: 0.02
+    require_deformable_proximity: true
+    thread_actor: /World/Task/NeedleThread/needle_thread/thread
+    surface_reference: /World/Task/Phantom
+    project_to_tissue_surface: true
+    tissue_actors:
+      insertion: /World/Task/Phantom/Collisions/Collisions/CollisionBase
+      exit: /World/Task/Phantom/Collisions/Collisions/CollisionBase
+  pull_through_runtime:
+    # Post-exit task signal for SutureBot-style pull-through/cinch. This does
+    # not replace high-fidelity thread simulation; it verifies that the held
+    # needle/thread is pulled past the exit point along the insertion-to-exit
+    # path before knot tying is considered ready.
+    enabled: true
+    required_held_side: right
+    min_pull_distance_m: 0.035
+    max_lateral_error_m: 0.025
+    require_exit_puncture: true
+    require_thread_anchor: true
+    pull_target: /World/Task/SutureWorkflow/PullThroughTarget
+  deformable_runtime:
+    # Fallback contact-like signal for the deformable phantom. Isaac contact
+    # reports are still enabled below, but this path reads deformable collision
+    # points directly so stitch gates can require real tissue geometry proximity.
+    enabled: true
+    contact_threshold_m: 0.018
+    lateral_threshold_m: 0.02
+    surface_reference: /World/Task/Phantom
+    pairs:
+      insertion:
+        needle_actor: /World/Task/NeedleThread/needle_thread/Needle/Needle/_ambf_env_Needle__ambf_env_Needle_Needle_Cylinder_001
+        tissue_actor: /World/Task/Phantom/Collisions/Collisions/CollisionBase
+        marker: /World/Task/SutureWorkflow/InsertionTarget
+      exit:
+        needle_actor: /World/Task/NeedleThread/needle_thread/Needle/Needle/_ambf_env_Needle__ambf_env_Needle_Needle_Cylinder_001
+        tissue_actor: /World/Task/Phantom/Collisions/Collisions/CollisionBase
+        marker: /World/Task/SutureWorkflow/ExitTarget
+  contact_runtime:
+    # Physics contact reports are the next step toward replacing the
+    # puncture-window heuristic with actual Isaac contact/deformation events.
+    enabled: true
+    report_threshold: 0.0
+    max_events: 128
+    report_actors:
+      - /World/Task/NeedleThread/needle_thread/Needle/Needle/_ambf_env_Needle__ambf_env_Needle_Needle_Cylinder_001
+      - /World/Task/Phantom/Collisions/Collisions/CollisionBase
+      - /World/Task/Phantom/Collisions/Collisions/CollisionWalls
+    monitor_pairs:
+      insertion:
+        needle_actor: /World/Task/NeedleThread/needle_thread/Needle/Needle/_ambf_env_Needle__ambf_env_Needle_Needle_Cylinder_001
+        tissue_actor: /World/Task/Phantom/Collisions/Collisions/CollisionBase
+      exit:
+        needle_actor: /World/Task/NeedleThread/needle_thread/Needle/Needle/_ambf_env_Needle__ambf_env_Needle_Needle_Cylinder_001
+        tissue_actor: /World/Task/Phantom/Collisions/Collisions/CollisionBase
+  phase_monitor:
+    target_threshold_m: 0.025
+  deformable_assets:
+    phantom: ../assets/NP_Deform.usd
+    needle_thread: ../assets/Needle_Particle.usd
+  goal_markers:
+    insertion: /World/Task/SutureWorkflow/InsertionTarget
+    exit: /World/Task/SutureWorkflow/ExitTarget
+    pull_through: /World/Task/SutureWorkflow/PullThroughTarget
+    pickup: /World/Task/SutureWorkflow/NeedlePickupTarget
+    handoff: /World/Task/SutureWorkflow/HandoffTarget
+  cameras:
+    left_img_dir: /World/Cameras/left_img_dir
+    right_img_dir: /World/Cameras/right_img_dir
+    endo_psm1: /World/Cameras/endo_psm1
+    endo_psm2: /World/Cameras/endo_psm2
+
+teleoperation:
+  # LeRobot exposes this config class as `bi_so_leader`.
+  # Fill these after running `lerobot-find-port` and calibration.
+  leader_type: bi_so_leader
+  fps: 60
+  # Keep Isaac-side connects non-interactive. If LeRobot detects missing or
+  # mismatched calibration, run calibration from a terminal instead of blocking
+  # the Kit UI thread on an input() prompt.
+  connect_calibrate: false
+  limit_feedback:
+    # When a requested PSM command is clamped by the simulator/physical joint
+    # limits, drive the SO-101 leader servos back to the equivalent valid pose.
+    enabled: true
+    require_preflight: true
+    preflight_max_ticks: 40
+    every_n_ticks: 3
+    max_step_per_update: 4.0
+  workspace_contact_feedback:
+    # Treat the ground plane and fixed practice props as hard workspace
+    # boundaries: hold the last safe PSM target and push the leader back.
+    enabled: true
+    report_threshold: 0.0
+    max_events: 128
+    hold_ticks: 12
+    recoil_axis: elbow_flex
+    recoil_step: 8.0
+  manual_control:
+    # Independent pane-only axes that do not exist on the SO-101 leader.
+    left:
+      tool_yaw_deg: 0.0
+      # Additive trim on the mapped PSM pitch target to compensate flat instrument pitch on connect.
+      base_pitch_deg: 0.0
+      y_offset_m: 0.0
+    right:
+      tool_yaw_deg: 0.0
+      # Additive trim on the mapped PSM pitch target to compensate flat instrument pitch on connect.
+      base_pitch_deg: 0.0
+      y_offset_m: 0.0
+  leader_input:
+    # Runtime diagnostic only: reports whether the bridge is receiving changing
+    # SO-101 actions while the PSM drive loop is active.
+    change_epsilon: 0.02
+    stale_after_ticks: 90
+  motion_feedback:
+    # Runtime SRAM writes for STS3215-class SO-101 servos. These are kept
+    # deliberately gentle; use the pane to tune stiffness up after verifying
+    # the physical leader is clear.
+    servo_torque_limit: 60.0
+    servo_acceleration: 10.0
+    align_on_start: false
+    align_hold_after_completion: true
+    release_hold_on_operator_motion: false
+    align_max_step_per_update: 0.5
+    align_max_delta_per_axis: 18.0
+    align_block_extreme_targets: true
+    align_extreme_margin: 5.0
+    align_max_ticks: 80
+    align_settle_tolerance: 1.0
+  gripper:
+    # Raw SO-101 gripper values around 2 still leave a tiny dVRK jaw opening on
+    # this setup, so treat that value as the closed zero before mapping to jaws.
+    closed_value: 2.5
+    open_value: 100.0
+  left_so101:
+    id: left_leader
+    port: /dev/ttyACM0
+  right_so101:
+    id: right_leader
+    port: /dev/ttyACM1
+
+dvrk_joint_sources:
+  # Release reference assets included with LeOnardo. Joint names follow the dVRK PSM
+  # convention: yaw, pitch, insertion, tool roll, tool pitch, tool yaw, two jaws.
+  references:
+    dvrk_env_psm: ../assets/PSM1.usd
+    dvrk_env_large_needle_driver: ../assets/Needle.usd
+
+arms:
+  left:
+    psm_prefix: psm1
+    joint_paths:
+      base_yaw: /World/Robots/PSM_Left/PSM1/psm1_yaw/Base_Yaw
+      pitch: /World/Robots/PSM_Left/PSM1/psm1_pitch_end/Yaw_Pitch_End
+      insertion: /World/Robots/PSM_Left/PSM1/psm1_main_insert/Pitch_End_Main_Insert
+      tool_roll: /World/Robots/PSM_Left/PSM1/psm1_tool_roll/Main_Insert_Tool_Roll
+      tool_pitch: /World/Robots/PSM_Left/PSM1/psm1_tool_pitch/Tool_Roll_Tool_Pitch
+      tool_yaw: /World/Robots/PSM_Left/PSM1/psm1_tool_yaw/Tool_Yaw_Tool_Pitch
+      jaw_left: /World/Robots/PSM_Left/PSM1/psm1_gripL/Tool_Yaw_Grip2
+      jaw_right: /World/Robots/PSM_Left/PSM1/psm1_gripR/Tool_Yaw_Grip1
+    so101_to_psm_initial_map:
+      shoulder_pan.pos: base_yaw
+      shoulder_lift.pos: pitch
+      elbow_flex.pos: insertion
+      wrist_flex.pos: tool_pitch
+      wrist_roll.pos: tool_roll
+      gripper.pos: jaw_symmetric
+    tool_yaw_coupling:
+      # SO-101 has no spare axis for LND tool yaw. Couple it conservatively to
+      # wrist_flex so teleop has some needle-orientation authority while the
+      # direct action space stays 6 axes per arm.
+      source_axis: wrist_flex
+      source_range: [-100.0, 100.0]
+      target_range_deg: [-35.0, 35.0]
+    gripper_source:
+      closed_value: 2.5
+      open_value: 100.0
+    notes:
+      - SO-101 has 5 arm axes plus gripper, while a dVRK PSM needle driver has an additional tool yaw axis.
+      - Tool yaw is coupled to wrist_flex until a policy/action space adds the seventh command.
+  right:
+    psm_prefix: psm2
+    joint_paths:
+      base_yaw: /World/Robots/PSM_Right/PSM2/psm2_yaw/Base_Yaw
+      pitch: /World/Robots/PSM_Right/PSM2/psm2_pitch_end/Yaw_Pitch_End
+      insertion: /World/Robots/PSM_Right/PSM2/psm2_main_insert/Pitch_End_Main_Insert
+      tool_roll: /World/Robots/PSM_Right/PSM2/psm2_tool_roll/Main_Insert_Tool_Roll
+      tool_pitch: /World/Robots/PSM_Right/PSM2/psm2_tool_pitch/Tool_Roll_Tool_Pitch
+      tool_yaw: /World/Robots/PSM_Right/PSM2/psm2_tool_yaw/Tool_Yaw_Tool_Pitch
+      jaw_left: /World/Robots/PSM_Right/PSM2/psm2_grip1/Tool_Yaw_Grip1
+      jaw_right: /World/Robots/PSM_Right/PSM2/psm2_grip2/Tool_Yaw_Grip2
+    so101_to_psm_initial_map:
+      shoulder_pan.pos: base_yaw
+      shoulder_lift.pos: pitch
+      elbow_flex.pos: insertion
+      wrist_flex.pos: tool_pitch
+      wrist_roll.pos: tool_roll
+      gripper.pos: jaw_symmetric
+    tool_yaw_coupling:
+      source_axis: wrist_flex
+      source_range: [-100.0, 100.0]
+      target_range_deg: [-35.0, 35.0]
+    gripper_source:
+      closed_value: 2.5
+      open_value: 100.0
+
+normalization:
+  # Conservative starter limits. Tune after confirming joint drive units in LeIsaac.
+  base_yaw_rad: [-1.55, 1.55]
+  pitch_rad: [-0.95, 0.95]
+  # For the challenge PSM USDs, 0.0 is the authored working extension near the
+  # phantom; larger prismatic values retract the tool chain away from the field.
+  insertion_m: [0.0, 0.20]
+  tool_roll_rad: [-3.14, 3.14]
+  tool_pitch_rad: [-1.57, 1.57]
+  tool_yaw_rad: [-1.57, 1.57]
+  jaw_rad: [0.0, 0.8]

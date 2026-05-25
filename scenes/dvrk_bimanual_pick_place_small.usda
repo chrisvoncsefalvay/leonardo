@@ -1,0 +1,220 @@
+#usda 1.0
+(
+    defaultPrim = "World"
+    metersPerUnit = 1
+    subLayers = [
+        @dvrk_bimanual_psm_needle_phantom.usda@
+    ]
+    upAxis = "Z"
+)
+
+over "World"
+{
+    over "Task"
+    {
+        over "Phantom"
+        {
+            custom bool dvrkLeIsaac:hiddenForTrainingScene = 1
+            token visibility = "invisible"
+        }
+
+        over "NeedleThread"
+        {
+            custom bool dvrkLeIsaac:hiddenForTrainingScene = 1
+            token visibility = "invisible"
+        }
+
+        over "SpareNeedle"
+        {
+            custom bool dvrkLeIsaac:hiddenForTrainingScene = 1
+            token visibility = "invisible"
+        }
+
+        def Xform "TrainingObjects"
+        {
+            custom string dvrkLeIsaac:label = "Pick and place small blocks"
+            custom token dvrkLeIsaac:taskId = "pick_place"
+            uniform token[] xformOpOrder = []
+
+            def Cube "Board" (
+                prepend apiSchemas = ["PhysxRigidBodyAPI", "MaterialBindingAPI", "PhysicsCollisionAPI", "PhysicsRigidBodyAPI", "PhysxCollisionAPI"]
+            )
+            {
+                custom bool dvrkLeIsaac:fixedTrainingProp = 1
+                rel material:binding = </World/Looks/PickPlaceBoard>
+                bool physics:kinematicEnabled = 1
+                custom float physxCollision:contactOffset = 0.002
+                custom float physxCollision:restOffset = 0
+                custom bool physxRigidBody:disableGravity = 1
+                double size = 1
+                float3 xformOp:scale = (0.22, 0.16, 0.006)
+                double3 xformOp:translate = (0.055, 0.265, 0.7455)
+                uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+            }
+
+            def Cube "LeftTarget" (
+                prepend apiSchemas = ["PhysxRigidBodyAPI", "MaterialBindingAPI", "PhysicsCollisionAPI", "PhysicsRigidBodyAPI", "PhysxCollisionAPI"]
+            )
+            {
+                custom bool dvrkLeIsaac:fixedTrainingProp = 1
+                rel material:binding = </World/Looks/PickPlaceTarget>
+                bool physics:kinematicEnabled = 1
+                custom float physxCollision:contactOffset = 0.002
+                custom float physxCollision:restOffset = 0
+                custom bool physxRigidBody:disableGravity = 1
+                double size = 1
+                float3 xformOp:scale = (0.045, 0.045, 0.002)
+                double3 xformOp:translate = (-0.02, 0.255, 0.7525000000000001)
+                uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+            }
+
+            def Cube "RightTarget" (
+                prepend apiSchemas = ["PhysxRigidBodyAPI", "MaterialBindingAPI", "PhysicsCollisionAPI", "PhysicsRigidBodyAPI", "PhysxCollisionAPI"]
+            )
+            {
+                custom bool dvrkLeIsaac:fixedTrainingProp = 1
+                rel material:binding = </World/Looks/PickPlaceTarget>
+                bool physics:kinematicEnabled = 1
+                custom float physxCollision:contactOffset = 0.002
+                custom float physxCollision:restOffset = 0
+                custom bool physxRigidBody:disableGravity = 1
+                double size = 1
+                float3 xformOp:scale = (0.045, 0.045, 0.002)
+                double3 xformOp:translate = (0.13, 0.255, 0.7525000000000001)
+                uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+            }
+
+            def Cube "SmallBlock_1" (
+                prepend apiSchemas = ["PhysxRigidBodyAPI", "MaterialBindingAPI", "PhysicsCollisionAPI", "PhysicsRigidBodyAPI"]
+            )
+            {
+                custom bool dvrkLeIsaac:graspable = 1
+                custom token dvrkLeIsaac:graspMode = "jaw_fixed_joint"
+                custom string dvrkLeIsaac:label = "pick-place block 1"
+                rel material:binding = </World/Looks/PickRed>
+                bool physics:kinematicEnabled = 0
+                custom bool physxRigidBody:disableGravity = 1
+                double size = 1
+                float3 xformOp:scale = (0.012, 0.012, 0.012)
+                double3 xformOp:translate = (0.028, 0.295, 0.7665000000000001)
+                uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+            }
+
+            def Cube "SmallBlock_2" (
+                prepend apiSchemas = ["PhysxRigidBodyAPI", "MaterialBindingAPI", "PhysicsCollisionAPI", "PhysicsRigidBodyAPI"]
+            )
+            {
+                custom bool dvrkLeIsaac:graspable = 1
+                custom token dvrkLeIsaac:graspMode = "jaw_fixed_joint"
+                custom string dvrkLeIsaac:label = "pick-place block 2"
+                rel material:binding = </World/Looks/PickYellow>
+                bool physics:kinematicEnabled = 0
+                custom bool physxRigidBody:disableGravity = 1
+                double size = 1
+                float3 xformOp:scale = (0.012, 0.012, 0.012)
+                double3 xformOp:translate = (0.06, 0.295, 0.7665000000000001)
+                uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+            }
+
+            def Cube "SmallBlock_3" (
+                prepend apiSchemas = ["PhysxRigidBodyAPI", "MaterialBindingAPI", "PhysicsCollisionAPI", "PhysicsRigidBodyAPI"]
+            )
+            {
+                custom bool dvrkLeIsaac:graspable = 1
+                custom token dvrkLeIsaac:graspMode = "jaw_fixed_joint"
+                custom string dvrkLeIsaac:label = "pick-place block 3"
+                rel material:binding = </World/Looks/PickCyan>
+                bool physics:kinematicEnabled = 0
+                custom bool physxRigidBody:disableGravity = 1
+                double size = 1
+                float3 xformOp:scale = (0.012, 0.012, 0.012)
+                double3 xformOp:translate = (0.092, 0.295, 0.7665000000000001)
+                uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+            }
+        }
+    }
+
+    over "Lighting"
+    {
+        def Xform "TaskFill"
+        {
+            float inputs:intensity = 120
+            float3 xformOp:rotateXYZ = (-50, 0, -25)
+            uniform token[] xformOpOrder = ["xformOp:rotateXYZ"]
+        }
+    }
+
+    over "Looks"
+    {
+        def Material "PickPlaceBoard"
+        {
+            token outputs:surface.connect = </World/Looks/PickPlaceBoard/PreviewSurface.outputs:surface>
+
+            def Shader "PreviewSurface"
+            {
+                uniform token info:id = "UsdPreviewSurface"
+                color3f inputs:diffuseColor = (0.16, 0.18, 0.17)
+                float inputs:metallic = 0
+                float inputs:roughness = 0.78
+                token outputs:surface
+            }
+        }
+
+        def Material "PickPlaceTarget"
+        {
+            token outputs:surface.connect = </World/Looks/PickPlaceTarget/PreviewSurface.outputs:surface>
+
+            def Shader "PreviewSurface"
+            {
+                uniform token info:id = "UsdPreviewSurface"
+                color3f inputs:diffuseColor = (0.06, 0.3, 0.68)
+                float inputs:metallic = 0
+                float inputs:roughness = 0.55
+                token outputs:surface
+            }
+        }
+
+        def Material "PickRed"
+        {
+            token outputs:surface.connect = </World/Looks/PickRed/PreviewSurface.outputs:surface>
+
+            def Shader "PreviewSurface"
+            {
+                uniform token info:id = "UsdPreviewSurface"
+                color3f inputs:diffuseColor = (0.8, 0.08, 0.05)
+                float inputs:metallic = 0
+                float inputs:roughness = 0.48
+                token outputs:surface
+            }
+        }
+
+        def Material "PickYellow"
+        {
+            token outputs:surface.connect = </World/Looks/PickYellow/PreviewSurface.outputs:surface>
+
+            def Shader "PreviewSurface"
+            {
+                uniform token info:id = "UsdPreviewSurface"
+                color3f inputs:diffuseColor = (0.95, 0.72, 0.1)
+                float inputs:metallic = 0
+                float inputs:roughness = 0.52
+                token outputs:surface
+            }
+        }
+
+        def Material "PickCyan"
+        {
+            token outputs:surface.connect = </World/Looks/PickCyan/PreviewSurface.outputs:surface>
+
+            def Shader "PreviewSurface"
+            {
+                uniform token info:id = "UsdPreviewSurface"
+                color3f inputs:diffuseColor = (0.05, 0.58, 0.74)
+                float inputs:metallic = 0
+                float inputs:roughness = 0.5
+                token outputs:surface
+            }
+        }
+    }
+}
+

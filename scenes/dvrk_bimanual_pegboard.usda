@@ -1,0 +1,854 @@
+#usda 1.0
+(
+    defaultPrim = "World"
+    metersPerUnit = 1
+    subLayers = [
+        @dvrk_bimanual_psm_needle_phantom.usda@
+    ]
+    upAxis = "Z"
+)
+
+over "World"
+{
+    over "Task"
+    {
+        over "Phantom"
+        {
+            custom bool dvrkLeIsaac:hiddenForTrainingScene = 1
+            token visibility = "invisible"
+        }
+
+        over "NeedleThread"
+        {
+            custom bool dvrkLeIsaac:hiddenForTrainingScene = 1
+            token visibility = "invisible"
+        }
+
+        over "SpareNeedle"
+        {
+            custom bool dvrkLeIsaac:hiddenForTrainingScene = 1
+            token visibility = "invisible"
+        }
+
+        def Xform "TrainingObjects"
+        {
+            custom string dvrkLeIsaac:label = "Pegboard transfer"
+            custom token dvrkLeIsaac:taskId = "pegboard"
+            uniform token[] xformOpOrder = []
+
+            def Cube "PegBoard" (
+                prepend apiSchemas = ["PhysxRigidBodyAPI", "MaterialBindingAPI", "PhysicsCollisionAPI", "PhysicsRigidBodyAPI", "PhysxCollisionAPI"]
+            )
+            {
+                custom bool dvrkLeIsaac:fixedTrainingProp = 1
+                rel material:binding = </World/Looks/PegBoardMat>
+                bool physics:kinematicEnabled = 1
+                custom float physxCollision:contactOffset = 0.002
+                custom float physxCollision:restOffset = 0
+                custom bool physxRigidBody:disableGravity = 1
+                double size = 1
+                float3 xformOp:scale = (0.24, 0.16, 0.006)
+                double3 xformOp:translate = (0.055, 0.265, 0.7455)
+                uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+            }
+
+            def Cylinder "Peg_1" (
+                prepend apiSchemas = ["PhysxRigidBodyAPI", "MaterialBindingAPI", "PhysicsCollisionAPI", "PhysicsRigidBodyAPI", "PhysxCollisionAPI"]
+            )
+            {
+                custom bool dvrkLeIsaac:fixedTrainingProp = 1
+                double height = 0.045
+                rel material:binding = </World/Looks/PegSteel>
+                bool physics:kinematicEnabled = 1
+                custom float physxCollision:contactOffset = 0.002
+                custom float physxCollision:restOffset = 0
+                custom bool physxRigidBody:disableGravity = 1
+                double radius = 0.0045
+                double3 xformOp:translate = (-0.02, 0.235, 0.7755000000000001)
+                uniform token[] xformOpOrder = ["xformOp:translate"]
+            }
+
+            def Cylinder "Peg_2" (
+                prepend apiSchemas = ["PhysxRigidBodyAPI", "MaterialBindingAPI", "PhysicsCollisionAPI", "PhysicsRigidBodyAPI", "PhysxCollisionAPI"]
+            )
+            {
+                custom bool dvrkLeIsaac:fixedTrainingProp = 1
+                double height = 0.045
+                rel material:binding = </World/Looks/PegSteel>
+                bool physics:kinematicEnabled = 1
+                custom float physxCollision:contactOffset = 0.002
+                custom float physxCollision:restOffset = 0
+                custom bool physxRigidBody:disableGravity = 1
+                double radius = 0.0045
+                double3 xformOp:translate = (0.04, 0.235, 0.7755000000000001)
+                uniform token[] xformOpOrder = ["xformOp:translate"]
+            }
+
+            def Cylinder "Peg_3" (
+                prepend apiSchemas = ["PhysxRigidBodyAPI", "MaterialBindingAPI", "PhysicsCollisionAPI", "PhysicsRigidBodyAPI", "PhysxCollisionAPI"]
+            )
+            {
+                custom bool dvrkLeIsaac:fixedTrainingProp = 1
+                double height = 0.045
+                rel material:binding = </World/Looks/PegSteel>
+                bool physics:kinematicEnabled = 1
+                custom float physxCollision:contactOffset = 0.002
+                custom float physxCollision:restOffset = 0
+                custom bool physxRigidBody:disableGravity = 1
+                double radius = 0.0045
+                double3 xformOp:translate = (0.1, 0.235, 0.7755000000000001)
+                uniform token[] xformOpOrder = ["xformOp:translate"]
+            }
+
+            def Cylinder "Peg_4" (
+                prepend apiSchemas = ["PhysxRigidBodyAPI", "MaterialBindingAPI", "PhysicsCollisionAPI", "PhysicsRigidBodyAPI", "PhysxCollisionAPI"]
+            )
+            {
+                custom bool dvrkLeIsaac:fixedTrainingProp = 1
+                double height = 0.045
+                rel material:binding = </World/Looks/PegSteel>
+                bool physics:kinematicEnabled = 1
+                custom float physxCollision:contactOffset = 0.002
+                custom float physxCollision:restOffset = 0
+                custom bool physxRigidBody:disableGravity = 1
+                double radius = 0.0045
+                double3 xformOp:translate = (-0.02, 0.295, 0.7755000000000001)
+                uniform token[] xformOpOrder = ["xformOp:translate"]
+            }
+
+            def Cylinder "Peg_5" (
+                prepend apiSchemas = ["PhysxRigidBodyAPI", "MaterialBindingAPI", "PhysicsCollisionAPI", "PhysicsRigidBodyAPI", "PhysxCollisionAPI"]
+            )
+            {
+                custom bool dvrkLeIsaac:fixedTrainingProp = 1
+                double height = 0.045
+                rel material:binding = </World/Looks/PegSteel>
+                bool physics:kinematicEnabled = 1
+                custom float physxCollision:contactOffset = 0.002
+                custom float physxCollision:restOffset = 0
+                custom bool physxRigidBody:disableGravity = 1
+                double radius = 0.0045
+                double3 xformOp:translate = (0.04, 0.295, 0.7755000000000001)
+                uniform token[] xformOpOrder = ["xformOp:translate"]
+            }
+
+            def Cylinder "Peg_6" (
+                prepend apiSchemas = ["PhysxRigidBodyAPI", "MaterialBindingAPI", "PhysicsCollisionAPI", "PhysicsRigidBodyAPI", "PhysxCollisionAPI"]
+            )
+            {
+                custom bool dvrkLeIsaac:fixedTrainingProp = 1
+                double height = 0.045
+                rel material:binding = </World/Looks/PegSteel>
+                bool physics:kinematicEnabled = 1
+                custom float physxCollision:contactOffset = 0.002
+                custom float physxCollision:restOffset = 0
+                custom bool physxRigidBody:disableGravity = 1
+                double radius = 0.0045
+                double3 xformOp:translate = (0.1, 0.295, 0.7755000000000001)
+                uniform token[] xformOpOrder = ["xformOp:translate"]
+            }
+
+            def Xform "TransferRing_1" (
+                prepend apiSchemas = ["PhysxRigidBodyAPI", "PhysicsRigidBodyAPI", "PhysicsMassAPI"]
+            )
+            {
+                custom bool dvrkLeIsaac:graspable = 1
+                custom token dvrkLeIsaac:graspMode = "jaw_fixed_joint"
+                custom string dvrkLeIsaac:label = "peg transfer ring 1"
+                custom bool dvrkLeIsaac:ring = 1
+                custom double dvrkLeIsaac:ringInnerRadius = 0.0085
+                custom double dvrkLeIsaac:ringOuterRadius = 0.017499999999999998
+                custom double dvrkLeIsaac:ringTubeRadius = 0.0045
+                point3f physics:centerOfMass = (0, 0, 0)
+                float3 physics:diagonalInertia = (0.00002, 0.00002, 0.00002)
+                bool physics:kinematicEnabled = 0
+                float physics:mass = 0.025
+                quatf physics:principalAxes = (1, 0, 0, 0)
+                custom bool physxRigidBody:disableGravity = 1
+                double3 xformOp:translate = (0.04, 0.342, 0.7685000000000001)
+                uniform token[] xformOpOrder = ["xformOp:translate"]
+
+                def Capsule "Segment_01" (
+                    prepend apiSchemas = ["PhysxCollisionAPI", "MaterialBindingAPI", "PhysicsCollisionAPI"]
+                )
+                {
+                    uniform token axis = "X"
+                    double height = 0.007623598172711232
+                    rel material:binding = </World/Looks/PegRing>
+                    custom float physxCollision:contactOffset = 0.002
+                    custom float physxCollision:restOffset = 0
+                    double radius = 0.0045
+                    float3 xformOp:rotateXYZ = (0, 0, 90)
+                    double3 xformOp:translate = (0.013, 0, 0)
+                    uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:rotateXYZ"]
+                }
+
+                def Capsule "Segment_02" (
+                    prepend apiSchemas = ["PhysxCollisionAPI", "MaterialBindingAPI", "PhysicsCollisionAPI"]
+                )
+                {
+                    uniform token axis = "X"
+                    double height = 0.007623598172711232
+                    rel material:binding = </World/Looks/PegRing>
+                    custom float physxCollision:contactOffset = 0.002
+                    custom float physxCollision:restOffset = 0
+                    double radius = 0.0045
+                    float3 xformOp:rotateXYZ = (0, 0, 120)
+                    double3 xformOp:translate = (0.011258330249197703, 0.006499999999999999, 0)
+                    uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:rotateXYZ"]
+                }
+
+                def Capsule "Segment_03" (
+                    prepend apiSchemas = ["PhysxCollisionAPI", "MaterialBindingAPI", "PhysicsCollisionAPI"]
+                )
+                {
+                    uniform token axis = "X"
+                    double height = 0.007623598172711232
+                    rel material:binding = </World/Looks/PegRing>
+                    custom float physxCollision:contactOffset = 0.002
+                    custom float physxCollision:restOffset = 0
+                    double radius = 0.0045
+                    float3 xformOp:rotateXYZ = (0, 0, 150)
+                    double3 xformOp:translate = (0.0065000000000000014, 0.011258330249197701, 0)
+                    uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:rotateXYZ"]
+                }
+
+                def Capsule "Segment_04" (
+                    prepend apiSchemas = ["PhysxCollisionAPI", "MaterialBindingAPI", "PhysicsCollisionAPI"]
+                )
+                {
+                    uniform token axis = "X"
+                    double height = 0.007623598172711232
+                    rel material:binding = </World/Looks/PegRing>
+                    custom float physxCollision:contactOffset = 0.002
+                    custom float physxCollision:restOffset = 0
+                    double radius = 0.0045
+                    float3 xformOp:rotateXYZ = (0, 0, 180)
+                    double3 xformOp:translate = (7.960204194457796e-19, 0.013, 0)
+                    uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:rotateXYZ"]
+                }
+
+                def Capsule "Segment_05" (
+                    prepend apiSchemas = ["PhysxCollisionAPI", "MaterialBindingAPI", "PhysicsCollisionAPI"]
+                )
+                {
+                    uniform token axis = "X"
+                    double height = 0.007623598172711232
+                    rel material:binding = </World/Looks/PegRing>
+                    custom float physxCollision:contactOffset = 0.002
+                    custom float physxCollision:restOffset = 0
+                    double radius = 0.0045
+                    float3 xformOp:rotateXYZ = (0, 0, 210)
+                    double3 xformOp:translate = (-0.006499999999999997, 0.011258330249197703, 0)
+                    uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:rotateXYZ"]
+                }
+
+                def Capsule "Segment_06" (
+                    prepend apiSchemas = ["PhysxCollisionAPI", "MaterialBindingAPI", "PhysicsCollisionAPI"]
+                )
+                {
+                    uniform token axis = "X"
+                    double height = 0.007623598172711232
+                    rel material:binding = </World/Looks/PegRing>
+                    custom float physxCollision:contactOffset = 0.002
+                    custom float physxCollision:restOffset = 0
+                    double radius = 0.0045
+                    float3 xformOp:rotateXYZ = (0, 0, 240)
+                    double3 xformOp:translate = (-0.011258330249197703, 0.006499999999999999, 0)
+                    uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:rotateXYZ"]
+                }
+
+                def Capsule "Segment_07" (
+                    prepend apiSchemas = ["PhysxCollisionAPI", "MaterialBindingAPI", "PhysicsCollisionAPI"]
+                )
+                {
+                    uniform token axis = "X"
+                    double height = 0.007623598172711232
+                    rel material:binding = </World/Looks/PegRing>
+                    custom float physxCollision:contactOffset = 0.002
+                    custom float physxCollision:restOffset = 0
+                    double radius = 0.0045
+                    float3 xformOp:rotateXYZ = (0, 0, 270)
+                    double3 xformOp:translate = (-0.013, 1.5920408388915591e-18, 0)
+                    uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:rotateXYZ"]
+                }
+
+                def Capsule "Segment_08" (
+                    prepend apiSchemas = ["PhysxCollisionAPI", "MaterialBindingAPI", "PhysicsCollisionAPI"]
+                )
+                {
+                    uniform token axis = "X"
+                    double height = 0.007623598172711232
+                    rel material:binding = </World/Looks/PegRing>
+                    custom float physxCollision:contactOffset = 0.002
+                    custom float physxCollision:restOffset = 0
+                    double radius = 0.0045
+                    float3 xformOp:rotateXYZ = (0, 0, 300)
+                    double3 xformOp:translate = (-0.011258330249197705, -0.006499999999999996, 0)
+                    uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:rotateXYZ"]
+                }
+
+                def Capsule "Segment_09" (
+                    prepend apiSchemas = ["PhysxCollisionAPI", "MaterialBindingAPI", "PhysicsCollisionAPI"]
+                )
+                {
+                    uniform token axis = "X"
+                    double height = 0.007623598172711232
+                    rel material:binding = </World/Looks/PegRing>
+                    custom float physxCollision:contactOffset = 0.002
+                    custom float physxCollision:restOffset = 0
+                    double radius = 0.0045
+                    float3 xformOp:rotateXYZ = (0, 0, 330)
+                    double3 xformOp:translate = (-0.006500000000000006, -0.011258330249197698, 0)
+                    uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:rotateXYZ"]
+                }
+
+                def Capsule "Segment_10" (
+                    prepend apiSchemas = ["PhysxCollisionAPI", "MaterialBindingAPI", "PhysicsCollisionAPI"]
+                )
+                {
+                    uniform token axis = "X"
+                    double height = 0.007623598172711232
+                    rel material:binding = </World/Looks/PegRing>
+                    custom float physxCollision:contactOffset = 0.002
+                    custom float physxCollision:restOffset = 0
+                    double radius = 0.0045
+                    float3 xformOp:rotateXYZ = (0, 0, 360)
+                    double3 xformOp:translate = (-2.3880612583373385e-18, -0.013, 0)
+                    uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:rotateXYZ"]
+                }
+
+                def Capsule "Segment_11" (
+                    prepend apiSchemas = ["PhysxCollisionAPI", "MaterialBindingAPI", "PhysicsCollisionAPI"]
+                )
+                {
+                    uniform token axis = "X"
+                    double height = 0.007623598172711232
+                    rel material:binding = </World/Looks/PegRing>
+                    custom float physxCollision:contactOffset = 0.002
+                    custom float physxCollision:restOffset = 0
+                    double radius = 0.0045
+                    float3 xformOp:rotateXYZ = (0, 0, 390)
+                    double3 xformOp:translate = (0.0065000000000000014, -0.011258330249197701, 0)
+                    uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:rotateXYZ"]
+                }
+
+                def Capsule "Segment_12" (
+                    prepend apiSchemas = ["PhysxCollisionAPI", "MaterialBindingAPI", "PhysicsCollisionAPI"]
+                )
+                {
+                    uniform token axis = "X"
+                    double height = 0.007623598172711232
+                    rel material:binding = </World/Looks/PegRing>
+                    custom float physxCollision:contactOffset = 0.002
+                    custom float physxCollision:restOffset = 0
+                    double radius = 0.0045
+                    float3 xformOp:rotateXYZ = (0, 0, 420)
+                    double3 xformOp:translate = (0.011258330249197698, -0.006500000000000006, 0)
+                    uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:rotateXYZ"]
+                }
+            }
+
+            def Xform "TransferRing_2" (
+                prepend apiSchemas = ["PhysxRigidBodyAPI", "PhysicsRigidBodyAPI", "PhysicsMassAPI"]
+            )
+            {
+                custom bool dvrkLeIsaac:graspable = 1
+                custom token dvrkLeIsaac:graspMode = "jaw_fixed_joint"
+                custom string dvrkLeIsaac:label = "peg transfer ring 2"
+                custom bool dvrkLeIsaac:ring = 1
+                custom double dvrkLeIsaac:ringInnerRadius = 0.0085
+                custom double dvrkLeIsaac:ringOuterRadius = 0.017499999999999998
+                custom double dvrkLeIsaac:ringTubeRadius = 0.0045
+                point3f physics:centerOfMass = (0, 0, 0)
+                float3 physics:diagonalInertia = (0.00002, 0.00002, 0.00002)
+                bool physics:kinematicEnabled = 0
+                float physics:mass = 0.025
+                quatf physics:principalAxes = (1, 0, 0, 0)
+                custom bool physxRigidBody:disableGravity = 1
+                double3 xformOp:translate = (0.1, 0.342, 0.7685000000000001)
+                uniform token[] xformOpOrder = ["xformOp:translate"]
+
+                def Capsule "Segment_01" (
+                    prepend apiSchemas = ["PhysxCollisionAPI", "MaterialBindingAPI", "PhysicsCollisionAPI"]
+                )
+                {
+                    uniform token axis = "X"
+                    double height = 0.007623598172711232
+                    rel material:binding = </World/Looks/PegRing>
+                    custom float physxCollision:contactOffset = 0.002
+                    custom float physxCollision:restOffset = 0
+                    double radius = 0.0045
+                    float3 xformOp:rotateXYZ = (0, 0, 90)
+                    double3 xformOp:translate = (0.013, 0, 0)
+                    uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:rotateXYZ"]
+                }
+
+                def Capsule "Segment_02" (
+                    prepend apiSchemas = ["PhysxCollisionAPI", "MaterialBindingAPI", "PhysicsCollisionAPI"]
+                )
+                {
+                    uniform token axis = "X"
+                    double height = 0.007623598172711232
+                    rel material:binding = </World/Looks/PegRing>
+                    custom float physxCollision:contactOffset = 0.002
+                    custom float physxCollision:restOffset = 0
+                    double radius = 0.0045
+                    float3 xformOp:rotateXYZ = (0, 0, 120)
+                    double3 xformOp:translate = (0.011258330249197703, 0.006499999999999999, 0)
+                    uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:rotateXYZ"]
+                }
+
+                def Capsule "Segment_03" (
+                    prepend apiSchemas = ["PhysxCollisionAPI", "MaterialBindingAPI", "PhysicsCollisionAPI"]
+                )
+                {
+                    uniform token axis = "X"
+                    double height = 0.007623598172711232
+                    rel material:binding = </World/Looks/PegRing>
+                    custom float physxCollision:contactOffset = 0.002
+                    custom float physxCollision:restOffset = 0
+                    double radius = 0.0045
+                    float3 xformOp:rotateXYZ = (0, 0, 150)
+                    double3 xformOp:translate = (0.0065000000000000014, 0.011258330249197701, 0)
+                    uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:rotateXYZ"]
+                }
+
+                def Capsule "Segment_04" (
+                    prepend apiSchemas = ["PhysxCollisionAPI", "MaterialBindingAPI", "PhysicsCollisionAPI"]
+                )
+                {
+                    uniform token axis = "X"
+                    double height = 0.007623598172711232
+                    rel material:binding = </World/Looks/PegRing>
+                    custom float physxCollision:contactOffset = 0.002
+                    custom float physxCollision:restOffset = 0
+                    double radius = 0.0045
+                    float3 xformOp:rotateXYZ = (0, 0, 180)
+                    double3 xformOp:translate = (7.960204194457796e-19, 0.013, 0)
+                    uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:rotateXYZ"]
+                }
+
+                def Capsule "Segment_05" (
+                    prepend apiSchemas = ["PhysxCollisionAPI", "MaterialBindingAPI", "PhysicsCollisionAPI"]
+                )
+                {
+                    uniform token axis = "X"
+                    double height = 0.007623598172711232
+                    rel material:binding = </World/Looks/PegRing>
+                    custom float physxCollision:contactOffset = 0.002
+                    custom float physxCollision:restOffset = 0
+                    double radius = 0.0045
+                    float3 xformOp:rotateXYZ = (0, 0, 210)
+                    double3 xformOp:translate = (-0.006499999999999997, 0.011258330249197703, 0)
+                    uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:rotateXYZ"]
+                }
+
+                def Capsule "Segment_06" (
+                    prepend apiSchemas = ["PhysxCollisionAPI", "MaterialBindingAPI", "PhysicsCollisionAPI"]
+                )
+                {
+                    uniform token axis = "X"
+                    double height = 0.007623598172711232
+                    rel material:binding = </World/Looks/PegRing>
+                    custom float physxCollision:contactOffset = 0.002
+                    custom float physxCollision:restOffset = 0
+                    double radius = 0.0045
+                    float3 xformOp:rotateXYZ = (0, 0, 240)
+                    double3 xformOp:translate = (-0.011258330249197703, 0.006499999999999999, 0)
+                    uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:rotateXYZ"]
+                }
+
+                def Capsule "Segment_07" (
+                    prepend apiSchemas = ["PhysxCollisionAPI", "MaterialBindingAPI", "PhysicsCollisionAPI"]
+                )
+                {
+                    uniform token axis = "X"
+                    double height = 0.007623598172711232
+                    rel material:binding = </World/Looks/PegRing>
+                    custom float physxCollision:contactOffset = 0.002
+                    custom float physxCollision:restOffset = 0
+                    double radius = 0.0045
+                    float3 xformOp:rotateXYZ = (0, 0, 270)
+                    double3 xformOp:translate = (-0.013, 1.5920408388915591e-18, 0)
+                    uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:rotateXYZ"]
+                }
+
+                def Capsule "Segment_08" (
+                    prepend apiSchemas = ["PhysxCollisionAPI", "MaterialBindingAPI", "PhysicsCollisionAPI"]
+                )
+                {
+                    uniform token axis = "X"
+                    double height = 0.007623598172711232
+                    rel material:binding = </World/Looks/PegRing>
+                    custom float physxCollision:contactOffset = 0.002
+                    custom float physxCollision:restOffset = 0
+                    double radius = 0.0045
+                    float3 xformOp:rotateXYZ = (0, 0, 300)
+                    double3 xformOp:translate = (-0.011258330249197705, -0.006499999999999996, 0)
+                    uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:rotateXYZ"]
+                }
+
+                def Capsule "Segment_09" (
+                    prepend apiSchemas = ["PhysxCollisionAPI", "MaterialBindingAPI", "PhysicsCollisionAPI"]
+                )
+                {
+                    uniform token axis = "X"
+                    double height = 0.007623598172711232
+                    rel material:binding = </World/Looks/PegRing>
+                    custom float physxCollision:contactOffset = 0.002
+                    custom float physxCollision:restOffset = 0
+                    double radius = 0.0045
+                    float3 xformOp:rotateXYZ = (0, 0, 330)
+                    double3 xformOp:translate = (-0.006500000000000006, -0.011258330249197698, 0)
+                    uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:rotateXYZ"]
+                }
+
+                def Capsule "Segment_10" (
+                    prepend apiSchemas = ["PhysxCollisionAPI", "MaterialBindingAPI", "PhysicsCollisionAPI"]
+                )
+                {
+                    uniform token axis = "X"
+                    double height = 0.007623598172711232
+                    rel material:binding = </World/Looks/PegRing>
+                    custom float physxCollision:contactOffset = 0.002
+                    custom float physxCollision:restOffset = 0
+                    double radius = 0.0045
+                    float3 xformOp:rotateXYZ = (0, 0, 360)
+                    double3 xformOp:translate = (-2.3880612583373385e-18, -0.013, 0)
+                    uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:rotateXYZ"]
+                }
+
+                def Capsule "Segment_11" (
+                    prepend apiSchemas = ["PhysxCollisionAPI", "MaterialBindingAPI", "PhysicsCollisionAPI"]
+                )
+                {
+                    uniform token axis = "X"
+                    double height = 0.007623598172711232
+                    rel material:binding = </World/Looks/PegRing>
+                    custom float physxCollision:contactOffset = 0.002
+                    custom float physxCollision:restOffset = 0
+                    double radius = 0.0045
+                    float3 xformOp:rotateXYZ = (0, 0, 390)
+                    double3 xformOp:translate = (0.0065000000000000014, -0.011258330249197701, 0)
+                    uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:rotateXYZ"]
+                }
+
+                def Capsule "Segment_12" (
+                    prepend apiSchemas = ["PhysxCollisionAPI", "MaterialBindingAPI", "PhysicsCollisionAPI"]
+                )
+                {
+                    uniform token axis = "X"
+                    double height = 0.007623598172711232
+                    rel material:binding = </World/Looks/PegRing>
+                    custom float physxCollision:contactOffset = 0.002
+                    custom float physxCollision:restOffset = 0
+                    double radius = 0.0045
+                    float3 xformOp:rotateXYZ = (0, 0, 420)
+                    double3 xformOp:translate = (0.011258330249197698, -0.006500000000000006, 0)
+                    uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:rotateXYZ"]
+                }
+            }
+
+            def Xform "TransferRing_3" (
+                prepend apiSchemas = ["PhysxRigidBodyAPI", "PhysicsRigidBodyAPI", "PhysicsMassAPI"]
+            )
+            {
+                custom bool dvrkLeIsaac:graspable = 1
+                custom token dvrkLeIsaac:graspMode = "jaw_fixed_joint"
+                custom string dvrkLeIsaac:label = "peg transfer ring 3"
+                custom bool dvrkLeIsaac:ring = 1
+                custom double dvrkLeIsaac:ringInnerRadius = 0.0085
+                custom double dvrkLeIsaac:ringOuterRadius = 0.017499999999999998
+                custom double dvrkLeIsaac:ringTubeRadius = 0.0045
+                point3f physics:centerOfMass = (0, 0, 0)
+                float3 physics:diagonalInertia = (0.00002, 0.00002, 0.00002)
+                bool physics:kinematicEnabled = 0
+                float physics:mass = 0.025
+                quatf physics:principalAxes = (1, 0, 0, 0)
+                custom bool physxRigidBody:disableGravity = 1
+                double3 xformOp:translate = (-0.02, 0.342, 0.7685000000000001)
+                uniform token[] xformOpOrder = ["xformOp:translate"]
+
+                def Capsule "Segment_01" (
+                    prepend apiSchemas = ["PhysxCollisionAPI", "MaterialBindingAPI", "PhysicsCollisionAPI"]
+                )
+                {
+                    uniform token axis = "X"
+                    double height = 0.007623598172711232
+                    rel material:binding = </World/Looks/PegRing>
+                    custom float physxCollision:contactOffset = 0.002
+                    custom float physxCollision:restOffset = 0
+                    double radius = 0.0045
+                    float3 xformOp:rotateXYZ = (0, 0, 90)
+                    double3 xformOp:translate = (0.013, 0, 0)
+                    uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:rotateXYZ"]
+                }
+
+                def Capsule "Segment_02" (
+                    prepend apiSchemas = ["PhysxCollisionAPI", "MaterialBindingAPI", "PhysicsCollisionAPI"]
+                )
+                {
+                    uniform token axis = "X"
+                    double height = 0.007623598172711232
+                    rel material:binding = </World/Looks/PegRing>
+                    custom float physxCollision:contactOffset = 0.002
+                    custom float physxCollision:restOffset = 0
+                    double radius = 0.0045
+                    float3 xformOp:rotateXYZ = (0, 0, 120)
+                    double3 xformOp:translate = (0.011258330249197703, 0.006499999999999999, 0)
+                    uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:rotateXYZ"]
+                }
+
+                def Capsule "Segment_03" (
+                    prepend apiSchemas = ["PhysxCollisionAPI", "MaterialBindingAPI", "PhysicsCollisionAPI"]
+                )
+                {
+                    uniform token axis = "X"
+                    double height = 0.007623598172711232
+                    rel material:binding = </World/Looks/PegRing>
+                    custom float physxCollision:contactOffset = 0.002
+                    custom float physxCollision:restOffset = 0
+                    double radius = 0.0045
+                    float3 xformOp:rotateXYZ = (0, 0, 150)
+                    double3 xformOp:translate = (0.0065000000000000014, 0.011258330249197701, 0)
+                    uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:rotateXYZ"]
+                }
+
+                def Capsule "Segment_04" (
+                    prepend apiSchemas = ["PhysxCollisionAPI", "MaterialBindingAPI", "PhysicsCollisionAPI"]
+                )
+                {
+                    uniform token axis = "X"
+                    double height = 0.007623598172711232
+                    rel material:binding = </World/Looks/PegRing>
+                    custom float physxCollision:contactOffset = 0.002
+                    custom float physxCollision:restOffset = 0
+                    double radius = 0.0045
+                    float3 xformOp:rotateXYZ = (0, 0, 180)
+                    double3 xformOp:translate = (7.960204194457796e-19, 0.013, 0)
+                    uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:rotateXYZ"]
+                }
+
+                def Capsule "Segment_05" (
+                    prepend apiSchemas = ["PhysxCollisionAPI", "MaterialBindingAPI", "PhysicsCollisionAPI"]
+                )
+                {
+                    uniform token axis = "X"
+                    double height = 0.007623598172711232
+                    rel material:binding = </World/Looks/PegRing>
+                    custom float physxCollision:contactOffset = 0.002
+                    custom float physxCollision:restOffset = 0
+                    double radius = 0.0045
+                    float3 xformOp:rotateXYZ = (0, 0, 210)
+                    double3 xformOp:translate = (-0.006499999999999997, 0.011258330249197703, 0)
+                    uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:rotateXYZ"]
+                }
+
+                def Capsule "Segment_06" (
+                    prepend apiSchemas = ["PhysxCollisionAPI", "MaterialBindingAPI", "PhysicsCollisionAPI"]
+                )
+                {
+                    uniform token axis = "X"
+                    double height = 0.007623598172711232
+                    rel material:binding = </World/Looks/PegRing>
+                    custom float physxCollision:contactOffset = 0.002
+                    custom float physxCollision:restOffset = 0
+                    double radius = 0.0045
+                    float3 xformOp:rotateXYZ = (0, 0, 240)
+                    double3 xformOp:translate = (-0.011258330249197703, 0.006499999999999999, 0)
+                    uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:rotateXYZ"]
+                }
+
+                def Capsule "Segment_07" (
+                    prepend apiSchemas = ["PhysxCollisionAPI", "MaterialBindingAPI", "PhysicsCollisionAPI"]
+                )
+                {
+                    uniform token axis = "X"
+                    double height = 0.007623598172711232
+                    rel material:binding = </World/Looks/PegRing>
+                    custom float physxCollision:contactOffset = 0.002
+                    custom float physxCollision:restOffset = 0
+                    double radius = 0.0045
+                    float3 xformOp:rotateXYZ = (0, 0, 270)
+                    double3 xformOp:translate = (-0.013, 1.5920408388915591e-18, 0)
+                    uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:rotateXYZ"]
+                }
+
+                def Capsule "Segment_08" (
+                    prepend apiSchemas = ["PhysxCollisionAPI", "MaterialBindingAPI", "PhysicsCollisionAPI"]
+                )
+                {
+                    uniform token axis = "X"
+                    double height = 0.007623598172711232
+                    rel material:binding = </World/Looks/PegRing>
+                    custom float physxCollision:contactOffset = 0.002
+                    custom float physxCollision:restOffset = 0
+                    double radius = 0.0045
+                    float3 xformOp:rotateXYZ = (0, 0, 300)
+                    double3 xformOp:translate = (-0.011258330249197705, -0.006499999999999996, 0)
+                    uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:rotateXYZ"]
+                }
+
+                def Capsule "Segment_09" (
+                    prepend apiSchemas = ["PhysxCollisionAPI", "MaterialBindingAPI", "PhysicsCollisionAPI"]
+                )
+                {
+                    uniform token axis = "X"
+                    double height = 0.007623598172711232
+                    rel material:binding = </World/Looks/PegRing>
+                    custom float physxCollision:contactOffset = 0.002
+                    custom float physxCollision:restOffset = 0
+                    double radius = 0.0045
+                    float3 xformOp:rotateXYZ = (0, 0, 330)
+                    double3 xformOp:translate = (-0.006500000000000006, -0.011258330249197698, 0)
+                    uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:rotateXYZ"]
+                }
+
+                def Capsule "Segment_10" (
+                    prepend apiSchemas = ["PhysxCollisionAPI", "MaterialBindingAPI", "PhysicsCollisionAPI"]
+                )
+                {
+                    uniform token axis = "X"
+                    double height = 0.007623598172711232
+                    rel material:binding = </World/Looks/PegRing>
+                    custom float physxCollision:contactOffset = 0.002
+                    custom float physxCollision:restOffset = 0
+                    double radius = 0.0045
+                    float3 xformOp:rotateXYZ = (0, 0, 360)
+                    double3 xformOp:translate = (-2.3880612583373385e-18, -0.013, 0)
+                    uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:rotateXYZ"]
+                }
+
+                def Capsule "Segment_11" (
+                    prepend apiSchemas = ["PhysxCollisionAPI", "MaterialBindingAPI", "PhysicsCollisionAPI"]
+                )
+                {
+                    uniform token axis = "X"
+                    double height = 0.007623598172711232
+                    rel material:binding = </World/Looks/PegRing>
+                    custom float physxCollision:contactOffset = 0.002
+                    custom float physxCollision:restOffset = 0
+                    double radius = 0.0045
+                    float3 xformOp:rotateXYZ = (0, 0, 390)
+                    double3 xformOp:translate = (0.0065000000000000014, -0.011258330249197701, 0)
+                    uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:rotateXYZ"]
+                }
+
+                def Capsule "Segment_12" (
+                    prepend apiSchemas = ["PhysxCollisionAPI", "MaterialBindingAPI", "PhysicsCollisionAPI"]
+                )
+                {
+                    uniform token axis = "X"
+                    double height = 0.007623598172711232
+                    rel material:binding = </World/Looks/PegRing>
+                    custom float physxCollision:contactOffset = 0.002
+                    custom float physxCollision:restOffset = 0
+                    double radius = 0.0045
+                    float3 xformOp:rotateXYZ = (0, 0, 420)
+                    double3 xformOp:translate = (0.011258330249197698, -0.006500000000000006, 0)
+                    uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:rotateXYZ"]
+                }
+            }
+        }
+    }
+
+    over "Lighting"
+    {
+        def Xform "TaskFill"
+        {
+            float inputs:intensity = 120
+            float3 xformOp:rotateXYZ = (-50, 0, -25)
+            uniform token[] xformOpOrder = ["xformOp:rotateXYZ"]
+        }
+    }
+
+    over "Robots"
+    {
+        over "PSM_Left"
+        {
+            custom double dvrkLeIsaac:pegboardStartYOffset = 0.21666666666666667
+            double3 xformOp:translate = (-0.040671, 0.1134196666666667, -0.03689699999999996)
+
+            over "PSM1"
+            {
+                over "psm1_base"
+                {
+                    over "FixedJoint"
+                    {
+                        point3f physics:localPos0 = (0.09063562, 0.5101346, 0.8408127)
+                        point3f physics:localPos1 = (0, 0, 0)
+                        quatf physics:localRot0 = (-0.08652999, 0.24143037, 0.3299705, 0.9084841)
+                        quatf physics:localRot1 = (1, 0, 0, 0)
+                    }
+                }
+            }
+        }
+
+        over "PSM_Right"
+        {
+            custom double dvrkLeIsaac:pegboardStartYOffset = 0.21666666666666667
+            double3 xformOp:translate = (0.029667000000000006, 0.16091166666666668, -0.07407500000000011)
+
+            over "PSM2"
+            {
+                over "psm2_base"
+                {
+                    over "FixedJoint"
+                    {
+                        point3f physics:localPos0 = (-0.04168837, 0.5579008, 0.80217105)
+                        point3f physics:localPos1 = (0, 0, 0)
+                        quatf physics:localRot0 = (0.11232, -0.22659053, 0.3445208, 0.9040721)
+                        quatf physics:localRot1 = (1, 0, 0, 0)
+                    }
+                }
+            }
+        }
+    }
+
+    over "Looks"
+    {
+        def Material "PegBoardMat"
+        {
+            token outputs:surface.connect = </World/Looks/PegBoardMat/PreviewSurface.outputs:surface>
+
+            def Shader "PreviewSurface"
+            {
+                uniform token info:id = "UsdPreviewSurface"
+                color3f inputs:diffuseColor = (0.13, 0.15, 0.15)
+                float inputs:metallic = 0
+                float inputs:roughness = 0.82
+                token outputs:surface
+            }
+        }
+
+        def Material "PegSteel"
+        {
+            token outputs:surface.connect = </World/Looks/PegSteel/PreviewSurface.outputs:surface>
+
+            def Shader "PreviewSurface"
+            {
+                uniform token info:id = "UsdPreviewSurface"
+                color3f inputs:diffuseColor = (0.68, 0.68, 0.64)
+                float inputs:metallic = 0.75
+                float inputs:roughness = 0.24
+                token outputs:surface
+            }
+        }
+
+        def Material "PegRing"
+        {
+            token outputs:surface.connect = </World/Looks/PegRing/PreviewSurface.outputs:surface>
+
+            def Shader "PreviewSurface"
+            {
+                uniform token info:id = "UsdPreviewSurface"
+                color3f inputs:diffuseColor = (0.9, 0.62, 0.08)
+                float inputs:metallic = 0.25
+                float inputs:roughness = 0.34
+                token outputs:surface
+            }
+        }
+    }
+}
+

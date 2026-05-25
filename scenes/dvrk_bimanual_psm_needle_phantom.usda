@@ -1,0 +1,860 @@
+#usda 1.0
+(
+    defaultPrim = "World"
+    metersPerUnit = 1
+    upAxis = "Z"
+)
+
+def Xform "World"
+{
+    custom token dvrkLeIsaac:dualViewportPreset = "leonardo_dual"
+
+    def PhysicsScene "PhysicsScene" (
+        prepend apiSchemas = ["PhysxSceneAPI"]
+    )
+    {
+        custom string dvrkLeIsaac:note = "Bimanual dVRK suturing scene with zero startup gravity, a static ground plane, and enlarged PhysX GPU buffers for deformable phantom/thread contacts."
+        vector3f physics:gravityDirection = (0, 0, -1)
+        float physics:gravityMagnitude = 0
+        custom token physxScene:broadphaseType = "GPU"
+        custom bool physxScene:enableGPUDynamics = 1
+        custom uint physxScene:gpuCollisionStackSize = 1073741824
+        custom uint physxScene:gpuHeapCapacity = 268435456
+        custom uint physxScene:gpuMaxDeformableSurfaceContacts = 8388608
+        custom uint physxScene:gpuMaxDeformableVolumeContacts = 8388608
+        custom uint physxScene:gpuMaxParticleContacts = 8388608
+        custom uint physxScene:gpuMaxRigidContactCount = 2097152
+        custom uint physxScene:gpuMaxSoftBodyContacts = 8388608
+    }
+
+    def "Lighting"
+    {
+        def DomeLight "Dome"
+        {
+            float inputs:intensity = 650
+        }
+
+        def Xform "Key"
+        {
+            float inputs:angle = 0.55
+            float inputs:intensity = 450
+            float3 xformOp:rotateXYZ = (-55, 0, 35)
+            uniform token[] xformOpOrder = ["xformOp:rotateXYZ"]
+        }
+    }
+
+    def "Camera"
+    {
+        def Camera "Overview"
+        {
+            custom bool dvrkLeIsaac:hiddenCameraProp = 1
+            float focalLength = 28
+            float focusDistance = 0.8
+            token visibility = "invisible"
+            float3 xformOp:rotateXYZ = (58, 0, 2)
+            double3 xformOp:translate = (0.02, -0.55, 1.15)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:rotateXYZ"]
+        }
+    }
+
+    def "Cameras"
+    {
+        def Camera "left_img_dir"
+        {
+            custom bool dvrkLeIsaac:hiddenCameraProp = 1
+            float focalLength = 24
+            float focusDistance = 0.55
+            token visibility = "invisible"
+            float3 xformOp:rotateXYZ = (58, 0, -12)
+            double3 xformOp:translate = (-0.12, -0.46, 1.03)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:rotateXYZ"]
+        }
+
+        def Camera "right_img_dir"
+        {
+            custom bool dvrkLeIsaac:hiddenCameraProp = 1
+            float focalLength = 24
+            float focusDistance = 0.55
+            token visibility = "invisible"
+            float3 xformOp:rotateXYZ = (58, 0, 12)
+            double3 xformOp:translate = (0.17, -0.46, 1.03)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:rotateXYZ"]
+        }
+
+        def Camera "endo_psm1"
+        {
+            custom bool dvrkLeIsaac:hiddenCameraProp = 1
+            float focalLength = 18
+            float focusDistance = 0.25
+            token visibility = "invisible"
+            float3 xformOp:rotateXYZ = (72, 0, 24)
+            double3 xformOp:translate = (0.12, 0.12, 0.88)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:rotateXYZ"]
+        }
+
+        def Camera "endo_psm2"
+        {
+            custom bool dvrkLeIsaac:hiddenCameraProp = 1
+            float focalLength = 18
+            float focusDistance = 0.25
+            token visibility = "invisible"
+            float3 xformOp:rotateXYZ = (72, 0, -24)
+            double3 xformOp:translate = (-0.04, 0.12, 0.88)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:rotateXYZ"]
+        }
+
+        def Camera "leonardo_45_task_view"
+        {
+            custom bool dvrkLeIsaac:hiddenCameraProp = 1
+            custom token dvrkLeIsaac:viewPreset = "leonardo_dual"
+            float focalLength = 46
+            float focusDistance = 0.58
+            float horizontalAperture = 14.5
+            token visibility = "invisible"
+            float3 xformOp:rotateXYZ = (62, 0, 28)
+            double3 xformOp:translate = (0.31, -0.22, 1.02)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:rotateXYZ"]
+        }
+
+        def Camera "leonardo_reverse_task_view"
+        {
+            custom bool dvrkLeIsaac:hiddenCameraProp = 1
+            custom token dvrkLeIsaac:viewPreset = "leonardo_dual"
+            float focalLength = 54
+            float focusDistance = 0.5
+            float horizontalAperture = 14.5
+            token visibility = "invisible"
+            float3 xformOp:rotateXYZ = (62, 0, -143)
+            double3 xformOp:translate = (-0.2, 0.61, 0.98)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:rotateXYZ"]
+        }
+    }
+
+    def "Robots"
+    {
+        def Xform "PSM_Left" (
+            prepend references = @../assets/PSM1.usd@
+        )
+        {
+            custom string dvrkLeIsaac:label = "dVRK PSM1, left needle-driver arm"
+            double3 xformOp:translate = (-0.040671, -0.10324699999999998, -0.03689699999999996)
+            uniform token[] xformOpOrder = ["xformOp:translate"]
+
+            over "PSM1" (
+                prepend apiSchemas = ["MaterialBindingAPI"]
+            )
+            {
+                rel material:binding = </World/Looks/LeftPSMOrange> (
+                    bindMaterialAs = "strongerThanDescendants"
+                )
+
+                over "psm1_base" (
+                    prepend apiSchemas = ["PhysxRigidBodyAPI", "PhysicsRigidBodyAPI", "PhysicsMassAPI", "PhysicsArticulationRootAPI", "PhysxArticulationAPI"]
+                )
+                {
+                    point3f physics:centerOfMass = (0, 0, 0)
+                    float3 physics:diagonalInertia = (0.25, 0.25, 0.25)
+                    quatf physics:principalAxes = (1, 0, 0, 0)
+                    bool physxRigidBody:disableGravity = 1
+
+                    over "FixedJoint"
+                    {
+                        point3f physics:localPos0 = (0.09063562, 0.2934679, 0.8408127)
+                        point3f physics:localPos1 = (0, 0, 0)
+                        quatf physics:localRot0 = (-0.08652999, 0.24143037, 0.3299705, 0.9084841)
+                        quatf physics:localRot1 = (1, 0, 0, 0)
+                    }
+                }
+
+                over "psm1_yaw" (
+                    prepend apiSchemas = ["PhysxRigidBodyAPI", "PhysicsRigidBodyAPI", "PhysicsMassAPI"]
+                )
+                {
+                    point3f physics:centerOfMass = (0, 0, 0)
+                    float3 physics:diagonalInertia = (0.01, 0.01, 0.01)
+                    quatf physics:principalAxes = (1, 0, 0, 0)
+                    bool physxRigidBody:disableGravity = 1
+                }
+
+                over "psm1_tool_yaw" (
+                    prepend apiSchemas = ["PhysxRigidBodyAPI", "PhysicsRigidBodyAPI", "PhysicsMassAPI", "MaterialBindingAPI"]
+                )
+                {
+                    point3f physics:centerOfMass = (0, 0, 0)
+                    float3 physics:diagonalInertia = (0.002, 0.002, 0.002)
+                    quatf physics:principalAxes = (1, 0, 0, 0)
+                    bool physxRigidBody:disableGravity = 1
+                }
+
+                over "psm1_tool_roll" (
+                    prepend apiSchemas = ["PhysxRigidBodyAPI", "PhysicsRigidBodyAPI", "PhysicsMassAPI"]
+                )
+                {
+                    point3f physics:centerOfMass = (0, 0, 0)
+                    float3 physics:diagonalInertia = (0.002, 0.002, 0.002)
+                    quatf physics:principalAxes = (1, 0, 0, 0)
+                    bool physxRigidBody:disableGravity = 1
+                }
+
+                over "psm1_tool_pitch" (
+                    prepend apiSchemas = ["PhysxRigidBodyAPI", "PhysicsRigidBodyAPI", "PhysicsMassAPI"]
+                )
+                {
+                    point3f physics:centerOfMass = (0, 0, 0)
+                    float3 physics:diagonalInertia = (0.002, 0.002, 0.002)
+                    quatf physics:principalAxes = (1, 0, 0, 0)
+                    bool physxRigidBody:disableGravity = 1
+                }
+
+                over "psm1_pitch_end" (
+                    prepend apiSchemas = ["PhysxRigidBodyAPI", "PhysicsRigidBodyAPI", "PhysicsMassAPI"]
+                )
+                {
+                    point3f physics:centerOfMass = (0, 0, 0)
+                    float3 physics:diagonalInertia = (0.01, 0.01, 0.01)
+                    quatf physics:principalAxes = (1, 0, 0, 0)
+                    bool physxRigidBody:disableGravity = 1
+                }
+
+                over "psm1_main_insert" (
+                    prepend apiSchemas = ["PhysxRigidBodyAPI", "PhysicsRigidBodyAPI", "PhysicsMassAPI"]
+                )
+                {
+                    point3f physics:centerOfMass = (0, 0, 0)
+                    float3 physics:diagonalInertia = (0.004, 0.004, 0.004)
+                    quatf physics:principalAxes = (1, 0, 0, 0)
+                    bool physxRigidBody:disableGravity = 1
+
+                    over "Pitch_End_Main_Insert"
+                    {
+                        float drive:linear:physics:targetPosition = 0
+                        float state:linear:physics:position = 0
+                    }
+                }
+
+                over "psm1_gripL" (
+                    prepend apiSchemas = ["PhysxRigidBodyAPI", "PhysicsRigidBodyAPI", "PhysicsMassAPI", "PhysicsFilteredPairsAPI"]
+                )
+                {
+                    point3f physics:centerOfMass = (0, 0, 0)
+                    float3 physics:diagonalInertia = (0.001, 0.001, 0.001)
+                    quatf physics:principalAxes = (1, 0, 0, 0)
+                    bool physxRigidBody:disableGravity = 1
+
+                    over "Tool_Yaw_Grip2"
+                    {
+                        float drive:angular:physics:targetPosition = 0
+                        float physics:lowerLimit = 0
+                        float physics:upperLimit = 45
+                        float state:angular:physics:position = 0
+                    }
+                }
+
+                over "psm1_gripR" (
+                    prepend apiSchemas = ["PhysxRigidBodyAPI", "PhysicsRigidBodyAPI", "PhysicsMassAPI", "PhysicsFilteredPairsAPI", "PhysxContactReportAPI"]
+                )
+                {
+                    point3f physics:centerOfMass = (0, 0, 0)
+                    float3 physics:diagonalInertia = (0.001, 0.001, 0.001)
+                    quatf physics:principalAxes = (1, 0, 0, 0)
+                    bool physxRigidBody:disableGravity = 1
+
+                    over "Tool_Yaw_Grip1"
+                    {
+                        float drive:angular:physics:targetPosition = 0
+                        float physics:lowerLimit = -45
+                        float physics:upperLimit = 0
+                        float state:angular:physics:position = 0
+                    }
+                }
+            }
+        }
+
+        def Xform "PSM_Right" (
+            prepend references = @../assets/PSM2.usd@
+        )
+        {
+            custom string dvrkLeIsaac:label = "dVRK PSM2, right needle-driver arm"
+            double3 xformOp:translate = (0.029667000000000006, -0.055755, -0.07407500000000011)
+            uniform token[] xformOpOrder = ["xformOp:translate"]
+
+            over "PSM2" (
+                prepend apiSchemas = ["MaterialBindingAPI"]
+            )
+            {
+                rel material:binding = </World/Looks/RightPSMGreen> (
+                    bindMaterialAs = "strongerThanDescendants"
+                )
+
+                over "psm2_base" (
+                    prepend apiSchemas = ["PhysxRigidBodyAPI", "PhysicsRigidBodyAPI", "PhysicsMassAPI", "PhysicsArticulationRootAPI", "PhysxArticulationAPI"]
+                )
+                {
+                    point3f physics:centerOfMass = (0, 0, 0)
+                    float3 physics:diagonalInertia = (0.25, 0.25, 0.25)
+                    quatf physics:principalAxes = (1, 0, 0, 0)
+                    bool physxRigidBody:disableGravity = 1
+
+                    over "FixedJoint"
+                    {
+                        point3f physics:localPos0 = (-0.04168837, 0.34123415, 0.80217105)
+                        point3f physics:localPos1 = (0, 0, 0)
+                        quatf physics:localRot0 = (0.11232, -0.22659053, 0.3445208, 0.9040721)
+                        quatf physics:localRot1 = (1, 0, 0, 0)
+                    }
+                }
+
+                over "psm2_main_insert" (
+                    prepend apiSchemas = ["PhysxRigidBodyAPI", "PhysicsRigidBodyAPI", "PhysicsMassAPI"]
+                )
+                {
+                    point3f physics:centerOfMass = (0, 0, 0)
+                    float3 physics:diagonalInertia = (0.004, 0.004, 0.004)
+                    quatf physics:principalAxes = (1, 0, 0, 0)
+                    bool physxRigidBody:disableGravity = 1
+
+                    over "Pitch_End_Main_Insert"
+                    {
+                        float drive:linear:physics:targetPosition = 0
+                        custom float state:linear:physics:position = 0
+                    }
+                }
+
+                over "psm2_pitch_end" (
+                    prepend apiSchemas = ["PhysxRigidBodyAPI", "PhysicsRigidBodyAPI", "PhysicsMassAPI"]
+                )
+                {
+                    point3f physics:centerOfMass = (0, 0, 0)
+                    float3 physics:diagonalInertia = (0.01, 0.01, 0.01)
+                    quatf physics:principalAxes = (1, 0, 0, 0)
+                    bool physxRigidBody:disableGravity = 1
+                }
+
+                over "psm2_tool_pitch" (
+                    prepend apiSchemas = ["PhysxRigidBodyAPI", "PhysicsRigidBodyAPI", "PhysicsMassAPI"]
+                )
+                {
+                    point3f physics:centerOfMass = (0, 0, 0)
+                    float3 physics:diagonalInertia = (0.002, 0.002, 0.002)
+                    quatf physics:principalAxes = (1, 0, 0, 0)
+                    bool physxRigidBody:disableGravity = 1
+                }
+
+                over "psm2_tool_roll" (
+                    prepend apiSchemas = ["PhysxRigidBodyAPI", "PhysicsRigidBodyAPI", "PhysicsMassAPI"]
+                )
+                {
+                    point3f physics:centerOfMass = (0, 0, 0)
+                    float3 physics:diagonalInertia = (0.002, 0.002, 0.002)
+                    quatf physics:principalAxes = (1, 0, 0, 0)
+                    bool physxRigidBody:disableGravity = 1
+                }
+
+                over "psm2_tool_yaw" (
+                    prepend apiSchemas = ["PhysxRigidBodyAPI", "PhysicsRigidBodyAPI", "PhysicsMassAPI"]
+                )
+                {
+                    point3f physics:centerOfMass = (0, 0, 0)
+                    float3 physics:diagonalInertia = (0.002, 0.002, 0.002)
+                    quatf physics:principalAxes = (1, 0, 0, 0)
+                    bool physxRigidBody:disableGravity = 1
+                }
+
+                over "psm2_yaw" (
+                    prepend apiSchemas = ["PhysxRigidBodyAPI", "PhysicsRigidBodyAPI", "PhysicsMassAPI"]
+                )
+                {
+                    point3f physics:centerOfMass = (0, 0, 0)
+                    float3 physics:diagonalInertia = (0.01, 0.01, 0.01)
+                    quatf physics:principalAxes = (1, 0, 0, 0)
+                    bool physxRigidBody:disableGravity = 1
+                }
+
+                over "psm2_grip1" (
+                    prepend apiSchemas = ["PhysxRigidBodyAPI", "PhysicsRigidBodyAPI", "PhysicsMassAPI", "PhysicsFilteredPairsAPI"]
+                )
+                {
+                    point3f physics:centerOfMass = (0, 0, 0)
+                    float3 physics:diagonalInertia = (0.001, 0.001, 0.001)
+                    quatf physics:principalAxes = (1, 0, 0, 0)
+                    bool physxRigidBody:disableGravity = 1
+
+                    over "Tool_Yaw_Grip1"
+                    {
+                        float drive:angular:physics:targetPosition = 0
+                        float physics:lowerLimit = 0
+                        float physics:upperLimit = 45
+                        custom float state:angular:physics:position = 0
+                    }
+                }
+
+                over "psm2_grip2" (
+                    prepend apiSchemas = ["PhysxRigidBodyAPI", "PhysicsRigidBodyAPI", "PhysicsMassAPI", "PhysicsFilteredPairsAPI"]
+                )
+                {
+                    point3f physics:centerOfMass = (0, 0, 0)
+                    float3 physics:diagonalInertia = (0.001, 0.001, 0.001)
+                    quatf physics:principalAxes = (1, 0, 0, 0)
+                    bool physxRigidBody:disableGravity = 1
+
+                    over "Tool_Yaw_Grip2"
+                    {
+                        float drive:angular:physics:targetPosition = 0
+                        float physics:lowerLimit = -45
+                        float physics:upperLimit = 0
+                        float state:angular:physics:position = 0
+                    }
+                }
+            }
+        }
+    }
+
+    def "Task"
+    {
+        def Xform "Phantom" (
+            prepend references = @../assets/NP_Deform.usd@
+        )
+        {
+            custom string dvrkLeIsaac:label = "AMBF surgical challenge deformable phantom"
+            uniform token[] xformOpOrder = []
+
+            over "Visuals"
+            {
+                over "phantom" (
+                    prepend apiSchemas = ["MaterialBindingAPI"]
+                )
+                {
+                    rel material:binding = </World/Looks/TrainingPhantomSilicone>
+
+                    over "phantom_001" (
+                        prepend apiSchemas = ["MaterialBindingAPI"]
+                    )
+                    {
+                        rel material:binding = </World/Looks/TrainingPhantomSilicone>
+                    }
+                }
+            }
+
+            over "Guides"
+            {
+                over "Entry1" (
+                    prepend apiSchemas = ["MaterialBindingAPI"]
+                )
+                {
+                    rel material:binding = </World/Looks/EntryExitMarkers>
+
+                    over "Cube_012" (
+                        prepend apiSchemas = ["PhysxRigidBodyAPI", "MaterialBindingAPI", "PhysicsCollisionAPI", "PhysicsMeshCollisionAPI", "PhysicsRigidBodyAPI", "PhysxCollisionAPI", "PhysxConvexHullCollisionAPI", "PhysxConvexDecompositionCollisionAPI"]
+                    )
+                    {
+                        bool physxRigidBody:disableGravity = 1
+                    }
+                }
+
+                over "Entry2" (
+                    prepend apiSchemas = ["MaterialBindingAPI"]
+                )
+                {
+                    rel material:binding = </World/Looks/EntryExitMarkers>
+
+                    over "Cube_002" (
+                        prepend apiSchemas = ["PhysxRigidBodyAPI", "MaterialBindingAPI", "PhysicsRigidBodyAPI", "PhysicsCollisionAPI", "PhysicsMeshCollisionAPI", "PhysxCollisionAPI", "PhysxConvexHullCollisionAPI", "PhysxConvexDecompositionCollisionAPI"]
+                    )
+                    {
+                        bool physxRigidBody:disableGravity = 1
+                    }
+                }
+
+                over "Entry3" (
+                    prepend apiSchemas = ["MaterialBindingAPI"]
+                )
+                {
+                    rel material:binding = </World/Looks/EntryExitMarkers>
+
+                    over "Cube_003" (
+                        prepend apiSchemas = ["PhysxRigidBodyAPI", "MaterialBindingAPI", "PhysicsRigidBodyAPI", "PhysicsCollisionAPI", "PhysicsMeshCollisionAPI", "PhysxCollisionAPI", "PhysxConvexHullCollisionAPI", "PhysxConvexDecompositionCollisionAPI"]
+                    )
+                    {
+                        bool physxRigidBody:disableGravity = 1
+                    }
+                }
+
+                over "Entry4" (
+                    prepend apiSchemas = ["MaterialBindingAPI"]
+                )
+                {
+                    rel material:binding = </World/Looks/EntryExitMarkers>
+
+                    over "Cube_004" (
+                        prepend apiSchemas = ["PhysxRigidBodyAPI", "MaterialBindingAPI", "PhysicsRigidBodyAPI", "PhysicsCollisionAPI", "PhysicsMeshCollisionAPI", "PhysxCollisionAPI", "PhysxConvexHullCollisionAPI", "PhysxConvexDecompositionCollisionAPI"]
+                    )
+                    {
+                        bool physxRigidBody:disableGravity = 1
+                    }
+                }
+
+                over "Exit1" (
+                    prepend apiSchemas = ["MaterialBindingAPI"]
+                )
+                {
+                    rel material:binding = </World/Looks/EntryExitMarkers>
+
+                    over "Cube_009" (
+                        prepend apiSchemas = ["PhysxRigidBodyAPI", "MaterialBindingAPI", "PhysicsRigidBodyAPI", "PhysicsCollisionAPI", "PhysicsMeshCollisionAPI", "PhysxCollisionAPI", "PhysxConvexHullCollisionAPI", "PhysxConvexDecompositionCollisionAPI"]
+                    )
+                    {
+                        bool physxRigidBody:disableGravity = 1
+                    }
+                }
+
+                over "Exit2" (
+                    prepend apiSchemas = ["MaterialBindingAPI"]
+                )
+                {
+                    rel material:binding = </World/Looks/EntryExitMarkers>
+
+                    over "Cube_008" (
+                        prepend apiSchemas = ["PhysxRigidBodyAPI", "MaterialBindingAPI", "PhysicsRigidBodyAPI", "PhysicsCollisionAPI", "PhysicsMeshCollisionAPI", "PhysxCollisionAPI", "PhysxConvexHullCollisionAPI", "PhysxConvexDecompositionCollisionAPI"]
+                    )
+                    {
+                        bool physxRigidBody:disableGravity = 1
+                    }
+                }
+
+                over "Exit3" (
+                    prepend apiSchemas = ["MaterialBindingAPI"]
+                )
+                {
+                    rel material:binding = </World/Looks/EntryExitMarkers>
+
+                    over "Cube_006" (
+                        prepend apiSchemas = ["PhysxRigidBodyAPI", "MaterialBindingAPI", "PhysicsRigidBodyAPI", "PhysicsCollisionAPI", "PhysicsMeshCollisionAPI", "PhysxCollisionAPI", "PhysxConvexHullCollisionAPI", "PhysxConvexDecompositionCollisionAPI"]
+                    )
+                    {
+                        bool physxRigidBody:disableGravity = 1
+                    }
+                }
+
+                over "Exit4" (
+                    prepend apiSchemas = ["MaterialBindingAPI"]
+                )
+                {
+                    rel material:binding = </World/Looks/EntryExitMarkers>
+
+                    over "Cube_005" (
+                        prepend apiSchemas = ["PhysxRigidBodyAPI", "MaterialBindingAPI", "PhysicsRigidBodyAPI", "PhysicsCollisionAPI", "PhysicsMeshCollisionAPI", "PhysxCollisionAPI", "PhysxConvexHullCollisionAPI", "PhysxConvexDecompositionCollisionAPI"]
+                    )
+                    {
+                        bool physxRigidBody:disableGravity = 1
+                    }
+                }
+            }
+
+            over "Collisions"
+            {
+                over "Collisions"
+                {
+                    over "CollisionBase" (
+                        prepend apiSchemas = ["PhysxDeformableBodyAPI", "MaterialBindingAPI", "PhysicsMassAPI", "PhysxCollisionAPI"]
+                    )
+                    {
+                        custom bool physxDeformable:disableGravity = 1
+                    }
+
+                    over "CollisionWalls" (
+                        prepend apiSchemas = ["PhysxDeformableBodyAPI", "MaterialBindingAPI", "PhysicsMassAPI", "PhysxCollisionAPI"]
+                    )
+                    {
+                        custom bool physxDeformable:disableGravity = 1
+                    }
+                }
+            }
+        }
+
+        def Xform "NeedleThread" (
+            prepend references = @../assets/Needle_Particle.usd@
+        )
+        {
+            custom string dvrkLeIsaac:label = "primary needle with particle/deformable suture"
+            float3 xformOp:rotateXYZ = (0, 0, 18)
+            float3 xformOp:scale = (1, 1, 1)
+            double3 xformOp:translate = (0.078, 0.258, 0.655)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:rotateXYZ", "xformOp:scale"]
+
+            over "needle_thread"
+            {
+                over "Needle" (
+                    prepend apiSchemas = ["MaterialBindingAPI"]
+                )
+                {
+                    rel material:binding = </World/Looks/NeedlePolishedSteel>
+
+                    over "Needle"
+                    {
+                        over "_ambf_env_Needle__ambf_env_Needle_Needle_Cylinder_001" (
+                            prepend apiSchemas = ["PhysxRigidBodyAPI", "PhysicsRigidBodyAPI", "PhysicsCollisionAPI", "PhysicsMeshCollisionAPI", "PhysicsMassAPI", "MaterialBindingAPI", "PhysxConvexDecompositionCollisionAPI", "PhysxCollisionAPI", "PhysxConvexHullCollisionAPI", "PhysxCookedDataAPI:convexHull", "PhysxSDFMeshCollisionAPI"]
+                        )
+                        {
+                            custom bool dvrkLeIsaac:graspable = 1
+                            custom token dvrkLeIsaac:graspMode = "jaw_fixed_joint"
+                            bool physics:kinematicEnabled = 0
+                            bool physxRigidBody:disableGravity = 1
+                        }
+                    }
+                }
+
+                over "thread" (
+                    prepend apiSchemas = ["MaterialBindingAPI"]
+                )
+                {
+                    rel material:binding = </World/Looks/DarkSutureThread>
+                }
+            }
+        }
+
+        def Xform "SpareNeedle" (
+            prepend references = @../assets/Needle.usd@
+        )
+        {
+            custom string dvrkLeIsaac:label = "spare standalone needle"
+            float3 xformOp:rotateXYZ = (0, 0, -25)
+            float3 xformOp:scale = (1, 1, 1)
+            double3 xformOp:translate = (-0.028, 0.225, 0.754)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:rotateXYZ", "xformOp:scale"]
+
+            over "Needle" (
+                prepend apiSchemas = ["MaterialBindingAPI"]
+            )
+            {
+                rel material:binding = </World/Looks/NeedlePolishedSteel>
+
+                over "_ambf_env_Needle__ambf_env_Needle_Needle_Cylinder_001" (
+                    prepend apiSchemas = ["PhysxRigidBodyAPI", "PhysicsRigidBodyAPI", "PhysicsCollisionAPI", "PhysicsMeshCollisionAPI", "PhysicsMassAPI", "MaterialBindingAPI", "PhysxCollisionAPI", "PhysxConvexHullCollisionAPI", "PhysxCookedDataAPI:convexHull", "PhysxSDFMeshCollisionAPI"]
+                )
+                {
+                    custom bool dvrkLeIsaac:graspable = 0
+                    bool physics:kinematicEnabled = 0
+                    bool physxRigidBody:disableGravity = 1
+                }
+            }
+        }
+
+        def Cube "GroundPlane" (
+            prepend apiSchemas = ["PhysxCollisionAPI", "PhysicsCollisionAPI", "MaterialBindingAPI"]
+        )
+        {
+            custom token dvrkLeIsaac:anchorRole = "ground_plane"
+            custom double dvrkLeIsaac:topZ = 0.7315
+            rel material:binding = </World/Looks/MatteWorkcellGround>
+            custom float physxCollision:contactOffset = 0.002
+            custom float physxCollision:restOffset = 0
+            double size = 1
+            float3 xformOp:scale = (0.52, 0.42, 0.012)
+            double3 xformOp:translate = (0.055, 0.268, 0.7255)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+        }
+
+        def Xform "SutureWorkflow"
+        {
+            custom string dvrkLeIsaac:deformableTissue = "/World/Task/Phantom"
+            custom string dvrkLeIsaac:groundPlane = "/World/Task/GroundPlane"
+            custom double dvrkLeIsaac:groundPlaneTopZ = 0.7315
+            custom double dvrkLeIsaac:phantomSurfaceZ = 0.7472
+            custom string dvrkLeIsaac:primaryNeedle = "/World/Task/NeedleThread"
+            custom double dvrkLeIsaac:psmInsertionStartTarget = 0
+            custom string[] dvrkLeIsaac:taskPhases = ["needle_pickup", "handoff", "needle_throw", "pull_through", "knot_tie"]
+
+            def Xform "InsertionTarget"
+            {
+                custom token dvrkLeIsaac:semantic = "InsertionTarget"
+                double3 xformOp:translate = (0.04, 0.258, 0.755)
+                uniform token[] xformOpOrder = ["xformOp:translate"]
+            }
+
+            def Xform "ExitTarget"
+            {
+                custom token dvrkLeIsaac:semantic = "ExitTarget"
+                double3 xformOp:translate = (0.086, 0.258, 0.755)
+                uniform token[] xformOpOrder = ["xformOp:translate"]
+            }
+
+            def Xform "PullThroughTarget"
+            {
+                custom token dvrkLeIsaac:semantic = "PullThroughTarget"
+                double3 xformOp:translate = (0.121, 0.258, 0.755)
+                uniform token[] xformOpOrder = ["xformOp:translate"]
+            }
+
+            def Xform "NeedlePickupTarget"
+            {
+                custom token dvrkLeIsaac:semantic = "NeedlePickupTarget"
+                double3 xformOp:translate = (0.068, 0.255, 0.801)
+                uniform token[] xformOpOrder = ["xformOp:translate"]
+            }
+
+            def Xform "HandoffTarget"
+            {
+                custom token dvrkLeIsaac:semantic = "HandoffTarget"
+                double3 xformOp:translate = (0.03, 0.292, 0.782)
+                uniform token[] xformOpOrder = ["xformOp:translate"]
+            }
+        }
+
+        def Xform "WorkcellAnchors"
+        {
+            custom token dvrkLeIsaac:semantic = "workcell_anchors"
+
+            def Xform "GroundPlaneTop"
+            {
+                custom token dvrkLeIsaac:semantic = "GroundPlaneTop"
+                double3 xformOp:translate = (0.0564, 0.2683, 0.7315)
+                uniform token[] xformOpOrder = ["xformOp:translate"]
+            }
+
+            def Xform "PhantomSurface"
+            {
+                custom token dvrkLeIsaac:semantic = "PhantomSurface"
+                double3 xformOp:translate = (0.0564, 0.2683, 0.7472)
+                uniform token[] xformOpOrder = ["xformOp:translate"]
+            }
+
+            def Xform "PSMLeftFullExtensionJawTarget"
+            {
+                custom token dvrkLeIsaac:semantic = "PSMLeftFullExtensionJawTarget"
+                double3 xformOp:translate = (0.068, 0.255, 0.801)
+                uniform token[] xformOpOrder = ["xformOp:translate"]
+            }
+
+            def Xform "PSMRightFullExtensionJawTarget"
+            {
+                custom token dvrkLeIsaac:semantic = "PSMRightFullExtensionJawTarget"
+                double3 xformOp:translate = (-0.017599999999999998, 0.3033, 0.7626999999999999)
+                uniform token[] xformOpOrder = ["xformOp:translate"]
+            }
+        }
+    }
+
+    def "Looks"
+    {
+        def Material "LeftPSMOrange"
+        {
+            token outputs:surface.connect = </World/Looks/LeftPSMOrange/PreviewSurface.outputs:surface>
+
+            def Shader "PreviewSurface"
+            {
+                uniform token info:id = "UsdPreviewSurface"
+                color3f inputs:diffuseColor = (0.95, 0.42, 0.12)
+                float inputs:metallic = 0.25
+                float inputs:opacity = 1
+                float inputs:roughness = 0.36
+                token outputs:surface
+            }
+        }
+
+        def Material "RightPSMGreen"
+        {
+            token outputs:surface.connect = </World/Looks/RightPSMGreen/PreviewSurface.outputs:surface>
+
+            def Shader "PreviewSurface"
+            {
+                uniform token info:id = "UsdPreviewSurface"
+                color3f inputs:diffuseColor = (0.12, 0.62, 0.28)
+                float inputs:metallic = 0.18
+                float inputs:opacity = 1
+                float inputs:roughness = 0.42
+                token outputs:surface
+            }
+        }
+
+        def Material "TrainingPhantomSilicone"
+        {
+            token outputs:surface.connect = </World/Looks/TrainingPhantomSilicone/PreviewSurface.outputs:surface>
+
+            def Shader "PreviewSurface"
+            {
+                uniform token info:id = "UsdPreviewSurface"
+                color3f inputs:diffuseColor = (0.78, 0.34, 0.31)
+                float inputs:metallic = 0
+                float inputs:opacity = 1
+                float inputs:roughness = 0.72
+                token outputs:surface
+            }
+        }
+
+        def Material "EntryExitMarkers"
+        {
+            token outputs:surface.connect = </World/Looks/EntryExitMarkers/PreviewSurface.outputs:surface>
+
+            def Shader "PreviewSurface"
+            {
+                uniform token info:id = "UsdPreviewSurface"
+                color3f inputs:diffuseColor = (0.05, 0.34, 0.95)
+                float inputs:metallic = 0
+                float inputs:opacity = 1
+                float inputs:roughness = 0.45
+                token outputs:surface
+            }
+        }
+
+        def Material "NeedlePolishedSteel" (
+            prepend apiSchemas = ["PhysicsMaterialAPI"]
+        )
+        {
+            token outputs:surface.connect = </World/Looks/NeedlePolishedSteel/PreviewSurface.outputs:surface>
+            float physics:dynamicFriction = 1.6
+            float physics:restitution = 0.02
+            float physics:staticFriction = 2
+
+            def Shader "PreviewSurface"
+            {
+                uniform token info:id = "UsdPreviewSurface"
+                color3f inputs:diffuseColor = (0.82, 0.82, 0.78)
+                float inputs:metallic = 0.85
+                float inputs:opacity = 1
+                float inputs:roughness = 0.18
+                token outputs:surface
+            }
+        }
+
+        def Material "DarkSutureThread" (
+            prepend apiSchemas = ["PhysicsMaterialAPI"]
+        )
+        {
+            token outputs:surface.connect = </World/Looks/DarkSutureThread/PreviewSurface.outputs:surface>
+            float physics:dynamicFriction = 1
+            float physics:restitution = 0.02
+            float physics:staticFriction = 1.3
+
+            def Shader "PreviewSurface"
+            {
+                uniform token info:id = "UsdPreviewSurface"
+                color3f inputs:diffuseColor = (0.015, 0.014, 0.013)
+                float inputs:metallic = 0
+                float inputs:opacity = 1
+                float inputs:roughness = 0.8
+                token outputs:surface
+            }
+        }
+
+        def Material "MatteWorkcellGround" (
+            prepend apiSchemas = ["PhysicsMaterialAPI"]
+        )
+        {
+            token outputs:surface.connect = </World/Looks/MatteWorkcellGround/PreviewSurface.outputs:surface>
+            float physics:dynamicFriction = 0.85
+            float physics:restitution = 0.02
+            float physics:staticFriction = 1
+
+            def Shader "PreviewSurface"
+            {
+                uniform token info:id = "UsdPreviewSurface"
+                color3f inputs:diffuseColor = (0.18, 0.2, 0.18)
+                float inputs:metallic = 0
+                float inputs:opacity = 1
+                float inputs:roughness = 0.82
+                token outputs:surface
+            }
+        }
+    }
+}
+

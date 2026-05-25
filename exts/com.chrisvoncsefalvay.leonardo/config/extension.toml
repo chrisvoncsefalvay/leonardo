@@ -1,0 +1,17 @@
+[package]
+version = "0.1.0"
+category = "Simulation"
+title = "LeOnardo"
+description = "LeOnardo teleoperation panel for two SO-101 leaders driving a bimanual dVRK PSM workcell in Isaac Sim."
+authors = ["Chris von Csefalvay"]
+license = "MIT"
+keywords = ["isaac", "dvrk", "teleoperation", "so101", "surgical robotics"]
+writeTarget.kit = true
+
+[dependencies]
+"omni.kit.uiapp" = {}
+"omni.kit.menu.utils" = {}
+"omni.usd" = {}
+
+[[python.module]]
+name = "com.chrisvoncsefalvay.leonardo"

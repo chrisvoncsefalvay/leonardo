@@ -1,0 +1,293 @@
+#usda 1.0
+(
+    defaultPrim = "World"
+    metersPerUnit = 1
+    subLayers = [
+        @dvrk_bimanual_psm_needle_phantom.usda@
+    ]
+    upAxis = "Z"
+)
+
+over "World"
+{
+    over "Task"
+    {
+        over "Phantom"
+        {
+            custom bool dvrkLeIsaac:hiddenForTrainingScene = 1
+            token visibility = "invisible"
+        }
+
+        over "NeedleThread"
+        {
+            custom bool dvrkLeIsaac:hiddenForTrainingScene = 1
+            token visibility = "invisible"
+        }
+
+        over "SpareNeedle"
+        {
+            custom bool dvrkLeIsaac:hiddenForTrainingScene = 1
+            token visibility = "invisible"
+        }
+
+        def Xform "TrainingObjects"
+        {
+            custom string dvrkLeIsaac:label = "Rubber band stretch over pegs"
+            custom token dvrkLeIsaac:taskId = "band_stretch"
+            uniform token[] xformOpOrder = []
+
+            def Cube "BandBoard" (
+                prepend apiSchemas = ["PhysxRigidBodyAPI", "MaterialBindingAPI", "PhysicsCollisionAPI", "PhysicsRigidBodyAPI", "PhysxCollisionAPI"]
+            )
+            {
+                custom bool dvrkLeIsaac:fixedTrainingProp = 1
+                rel material:binding = </World/Looks/BandBoardMat>
+                bool physics:kinematicEnabled = 1
+                custom float physxCollision:contactOffset = 0.002
+                custom float physxCollision:restOffset = 0
+                custom bool physxRigidBody:disableGravity = 1
+                double size = 1
+                float3 xformOp:scale = (0.24, 0.16, 0.006)
+                double3 xformOp:translate = (0.055, 0.265, 0.7455)
+                uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+            }
+
+            def Cylinder "BandPeg_1" (
+                prepend apiSchemas = ["PhysxRigidBodyAPI", "MaterialBindingAPI", "PhysicsCollisionAPI", "PhysicsRigidBodyAPI", "PhysxCollisionAPI"]
+            )
+            {
+                custom bool dvrkLeIsaac:fixedTrainingProp = 1
+                double height = 0.055
+                rel material:binding = </World/Looks/BandPegSteel>
+                bool physics:kinematicEnabled = 1
+                custom float physxCollision:contactOffset = 0.002
+                custom float physxCollision:restOffset = 0
+                custom bool physxRigidBody:disableGravity = 1
+                double radius = 0.005
+                double3 xformOp:translate = (-0.015, 0.245, 0.7805000000000001)
+                uniform token[] xformOpOrder = ["xformOp:translate"]
+            }
+
+            def Cylinder "BandPeg_2" (
+                prepend apiSchemas = ["PhysxRigidBodyAPI", "MaterialBindingAPI", "PhysicsCollisionAPI", "PhysicsRigidBodyAPI", "PhysxCollisionAPI"]
+            )
+            {
+                custom bool dvrkLeIsaac:fixedTrainingProp = 1
+                double height = 0.055
+                rel material:binding = </World/Looks/BandPegSteel>
+                bool physics:kinematicEnabled = 1
+                custom float physxCollision:contactOffset = 0.002
+                custom float physxCollision:restOffset = 0
+                custom bool physxRigidBody:disableGravity = 1
+                double radius = 0.005
+                double3 xformOp:translate = (0.125, 0.245, 0.7805000000000001)
+                uniform token[] xformOpOrder = ["xformOp:translate"]
+            }
+
+            def Cylinder "BandPeg_3" (
+                prepend apiSchemas = ["PhysxRigidBodyAPI", "MaterialBindingAPI", "PhysicsCollisionAPI", "PhysicsRigidBodyAPI", "PhysxCollisionAPI"]
+            )
+            {
+                custom bool dvrkLeIsaac:fixedTrainingProp = 1
+                double height = 0.055
+                rel material:binding = </World/Looks/BandPegSteel>
+                bool physics:kinematicEnabled = 1
+                custom float physxCollision:contactOffset = 0.002
+                custom float physxCollision:restOffset = 0
+                custom bool physxRigidBody:disableGravity = 1
+                double radius = 0.005
+                double3 xformOp:translate = (-0.015, 0.305, 0.7805000000000001)
+                uniform token[] xformOpOrder = ["xformOp:translate"]
+            }
+
+            def Cylinder "BandPeg_4" (
+                prepend apiSchemas = ["PhysxRigidBodyAPI", "MaterialBindingAPI", "PhysicsCollisionAPI", "PhysicsRigidBodyAPI", "PhysxCollisionAPI"]
+            )
+            {
+                custom bool dvrkLeIsaac:fixedTrainingProp = 1
+                double height = 0.055
+                rel material:binding = </World/Looks/BandPegSteel>
+                bool physics:kinematicEnabled = 1
+                custom float physxCollision:contactOffset = 0.002
+                custom float physxCollision:restOffset = 0
+                custom bool physxRigidBody:disableGravity = 1
+                double radius = 0.005
+                double3 xformOp:translate = (0.125, 0.305, 0.7805000000000001)
+                uniform token[] xformOpOrder = ["xformOp:translate"]
+            }
+
+            def Xform "ElasticBandProxy"
+            {
+                custom bool dvrkLeIsaac:elasticProxy = 1
+                custom string dvrkLeIsaac:futurePhysics = "Replace rigid proxy handles with a deformable band or distance-jointed segment chain."
+                uniform token[] xformOpOrder = []
+
+                def Cube "SegmentTop" (
+                    prepend apiSchemas = ["PhysxRigidBodyAPI", "MaterialBindingAPI", "PhysicsCollisionAPI", "PhysicsRigidBodyAPI", "PhysxCollisionAPI"]
+                )
+                {
+                    custom bool dvrkLeIsaac:fixedTrainingProp = 1
+                    rel material:binding = </World/Looks/ElasticBand>
+                    bool physics:kinematicEnabled = 1
+                    custom float physxCollision:contactOffset = 0.002
+                    custom float physxCollision:restOffset = 0
+                    custom bool physxRigidBody:disableGravity = 1
+                    double size = 1
+                    float3 xformOp:scale = (0.075, 0.003, 0.003)
+                    double3 xformOp:translate = (0.055, 0.305, 0.7705000000000001)
+                    uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+                }
+
+                def Cube "SegmentBottom" (
+                    prepend apiSchemas = ["PhysxRigidBodyAPI", "MaterialBindingAPI", "PhysicsCollisionAPI", "PhysicsRigidBodyAPI", "PhysxCollisionAPI"]
+                )
+                {
+                    custom bool dvrkLeIsaac:fixedTrainingProp = 1
+                    rel material:binding = </World/Looks/ElasticBand>
+                    bool physics:kinematicEnabled = 1
+                    custom float physxCollision:contactOffset = 0.002
+                    custom float physxCollision:restOffset = 0
+                    custom bool physxRigidBody:disableGravity = 1
+                    double size = 1
+                    float3 xformOp:scale = (0.075, 0.003, 0.003)
+                    double3 xformOp:translate = (0.055, 0.245, 0.7705000000000001)
+                    uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+                }
+
+                def Cube "SegmentLeft" (
+                    prepend apiSchemas = ["PhysxRigidBodyAPI", "MaterialBindingAPI", "PhysicsCollisionAPI", "PhysicsRigidBodyAPI", "PhysxCollisionAPI"]
+                )
+                {
+                    custom bool dvrkLeIsaac:fixedTrainingProp = 1
+                    rel material:binding = </World/Looks/ElasticBand>
+                    bool physics:kinematicEnabled = 1
+                    custom float physxCollision:contactOffset = 0.002
+                    custom float physxCollision:restOffset = 0
+                    custom bool physxRigidBody:disableGravity = 1
+                    double size = 1
+                    float3 xformOp:scale = (0.003, 0.03, 0.003)
+                    double3 xformOp:translate = (-0.02, 0.275, 0.7705000000000001)
+                    uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+                }
+
+                def Cube "SegmentRight" (
+                    prepend apiSchemas = ["PhysxRigidBodyAPI", "MaterialBindingAPI", "PhysicsCollisionAPI", "PhysicsRigidBodyAPI", "PhysxCollisionAPI"]
+                )
+                {
+                    custom bool dvrkLeIsaac:fixedTrainingProp = 1
+                    rel material:binding = </World/Looks/ElasticBand>
+                    bool physics:kinematicEnabled = 1
+                    custom float physxCollision:contactOffset = 0.002
+                    custom float physxCollision:restOffset = 0
+                    custom bool physxRigidBody:disableGravity = 1
+                    double size = 1
+                    float3 xformOp:scale = (0.003, 0.03, 0.003)
+                    double3 xformOp:translate = (0.13, 0.275, 0.7705000000000001)
+                    uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+                }
+            }
+
+            def Cube "LeftBandHandle" (
+                prepend apiSchemas = ["PhysxRigidBodyAPI", "MaterialBindingAPI", "PhysicsCollisionAPI", "PhysicsRigidBodyAPI"]
+            )
+            {
+                custom bool dvrkLeIsaac:graspable = 1
+                custom token dvrkLeIsaac:graspMode = "jaw_fixed_joint"
+                custom string dvrkLeIsaac:label = "LeftBandHandle"
+                rel material:binding = </World/Looks/BandHandle>
+                bool physics:kinematicEnabled = 0
+                custom bool physxRigidBody:disableGravity = 1
+                double size = 1
+                float3 xformOp:scale = (0.01, 0.014, 0.005)
+                double3 xformOp:translate = (-0.03, 0.275, 0.7735000000000001)
+                uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+            }
+
+            def Cube "RightBandHandle" (
+                prepend apiSchemas = ["PhysxRigidBodyAPI", "MaterialBindingAPI", "PhysicsCollisionAPI", "PhysicsRigidBodyAPI"]
+            )
+            {
+                custom bool dvrkLeIsaac:graspable = 1
+                custom token dvrkLeIsaac:graspMode = "jaw_fixed_joint"
+                custom string dvrkLeIsaac:label = "RightBandHandle"
+                rel material:binding = </World/Looks/BandHandle>
+                bool physics:kinematicEnabled = 0
+                custom bool physxRigidBody:disableGravity = 1
+                double size = 1
+                float3 xformOp:scale = (0.01, 0.014, 0.005)
+                double3 xformOp:translate = (0.14, 0.275, 0.7735000000000001)
+                uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+            }
+        }
+    }
+
+    over "Lighting"
+    {
+        def Xform "TaskFill"
+        {
+            float inputs:intensity = 120
+            float3 xformOp:rotateXYZ = (-50, 0, -25)
+            uniform token[] xformOpOrder = ["xformOp:rotateXYZ"]
+        }
+    }
+
+    over "Looks"
+    {
+        def Material "BandBoardMat"
+        {
+            token outputs:surface.connect = </World/Looks/BandBoardMat/PreviewSurface.outputs:surface>
+
+            def Shader "PreviewSurface"
+            {
+                uniform token info:id = "UsdPreviewSurface"
+                color3f inputs:diffuseColor = (0.14, 0.16, 0.14)
+                float inputs:metallic = 0
+                float inputs:roughness = 0.8
+                token outputs:surface
+            }
+        }
+
+        def Material "BandPegSteel"
+        {
+            token outputs:surface.connect = </World/Looks/BandPegSteel/PreviewSurface.outputs:surface>
+
+            def Shader "PreviewSurface"
+            {
+                uniform token info:id = "UsdPreviewSurface"
+                color3f inputs:diffuseColor = (0.7, 0.7, 0.67)
+                float inputs:metallic = 0.75
+                float inputs:roughness = 0.22
+                token outputs:surface
+            }
+        }
+
+        def Material "ElasticBand"
+        {
+            token outputs:surface.connect = </World/Looks/ElasticBand/PreviewSurface.outputs:surface>
+
+            def Shader "PreviewSurface"
+            {
+                uniform token info:id = "UsdPreviewSurface"
+                color3f inputs:diffuseColor = (0.02, 0.02, 0.018)
+                float inputs:metallic = 0
+                float inputs:roughness = 0.86
+                token outputs:surface
+            }
+        }
+
+        def Material "BandHandle"
+        {
+            token outputs:surface.connect = </World/Looks/BandHandle/PreviewSurface.outputs:surface>
+
+            def Shader "PreviewSurface"
+            {
+                uniform token info:id = "UsdPreviewSurface"
+                color3f inputs:diffuseColor = (0.8, 0.14, 0.1)
+                float inputs:metallic = 0
+                float inputs:roughness = 0.42
+                token outputs:surface
+            }
+        }
+    }
+}
+

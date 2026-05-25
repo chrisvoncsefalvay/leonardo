@@ -1,0 +1,321 @@
+#usda 1.0
+(
+    defaultPrim = "World"
+    metersPerUnit = 1
+    subLayers = [
+        @dvrk_bimanual_psm_needle_phantom.usda@
+    ]
+    upAxis = "Z"
+)
+
+over "World"
+{
+    over "Task"
+    {
+        over "Phantom"
+        {
+            custom bool dvrkLeIsaac:hiddenForTrainingScene = 1
+            token visibility = "invisible"
+        }
+
+        over "NeedleThread"
+        {
+            custom bool dvrkLeIsaac:hiddenForTrainingScene = 1
+            token visibility = "invisible"
+        }
+
+        over "SpareNeedle"
+        {
+            custom bool dvrkLeIsaac:hiddenForTrainingScene = 1
+            token visibility = "invisible"
+        }
+
+        def Xform "TrainingObjects"
+        {
+            custom string dvrkLeIsaac:label = "Hook peg pick/place"
+            custom token dvrkLeIsaac:taskId = "hook_peg_place"
+            uniform token[] xformOpOrder = []
+
+            def Cube "HoleBoard" (
+                prepend apiSchemas = ["PhysxRigidBodyAPI", "MaterialBindingAPI", "PhysicsCollisionAPI", "PhysicsRigidBodyAPI", "PhysxCollisionAPI"]
+            )
+            {
+                custom bool dvrkLeIsaac:fixedTrainingProp = 1
+                rel material:binding = </World/Looks/HookPegBoardMat>
+                bool physics:kinematicEnabled = 1
+                custom float physxCollision:contactOffset = 0.002
+                custom float physxCollision:restOffset = 0
+                custom bool physxRigidBody:disableGravity = 1
+                double size = 1
+                float3 xformOp:scale = (0.24, 0.16, 0.006)
+                double3 xformOp:translate = (0.055, 0.265, 0.7455)
+                uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+            }
+
+            def Xform "Hole_1"
+            {
+                custom bool dvrkLeIsaac:holeTarget = 1
+                custom string dvrkLeIsaac:label = "hook peg hole 1"
+                custom double dvrkLeIsaac:recessDepth = 0.002
+                custom double dvrkLeIsaac:recessRadius = 0.0064
+                double3 xformOp:translate = (-0.02, 0.245, 0.7525000000000001)
+                uniform token[] xformOpOrder = ["xformOp:translate"]
+
+                def Cylinder "Recess" (
+                    prepend apiSchemas = ["MaterialBindingAPI"]
+                )
+                {
+                    double height = 0.002
+                    rel material:binding = </World/Looks/HookPegHoleDark>
+                    double radius = 0.0064
+                    double3 xformOp:translate = (0, 0, -0.001)
+                    uniform token[] xformOpOrder = ["xformOp:translate"]
+                }
+            }
+
+            def Xform "Hole_2"
+            {
+                custom bool dvrkLeIsaac:holeTarget = 1
+                custom string dvrkLeIsaac:label = "hook peg hole 2"
+                custom double dvrkLeIsaac:recessDepth = 0.002
+                custom double dvrkLeIsaac:recessRadius = 0.0064
+                double3 xformOp:translate = (0.055, 0.245, 0.7525000000000001)
+                uniform token[] xformOpOrder = ["xformOp:translate"]
+
+                def Cylinder "Recess" (
+                    prepend apiSchemas = ["MaterialBindingAPI"]
+                )
+                {
+                    double height = 0.002
+                    rel material:binding = </World/Looks/HookPegHoleDark>
+                    double radius = 0.0064
+                    double3 xformOp:translate = (0, 0, -0.001)
+                    uniform token[] xformOpOrder = ["xformOp:translate"]
+                }
+            }
+
+            def Xform "Hole_3"
+            {
+                custom bool dvrkLeIsaac:holeTarget = 1
+                custom string dvrkLeIsaac:label = "hook peg hole 3"
+                custom double dvrkLeIsaac:recessDepth = 0.002
+                custom double dvrkLeIsaac:recessRadius = 0.0064
+                double3 xformOp:translate = (0.13, 0.245, 0.7525000000000001)
+                uniform token[] xformOpOrder = ["xformOp:translate"]
+
+                def Cylinder "Recess" (
+                    prepend apiSchemas = ["MaterialBindingAPI"]
+                )
+                {
+                    double height = 0.002
+                    rel material:binding = </World/Looks/HookPegHoleDark>
+                    double radius = 0.0064
+                    double3 xformOp:translate = (0, 0, -0.001)
+                    uniform token[] xformOpOrder = ["xformOp:translate"]
+                }
+            }
+
+            def Xform "HookPeg_1" (
+                prepend apiSchemas = ["PhysxRigidBodyAPI", "PhysicsRigidBodyAPI", "PhysicsMassAPI"]
+            )
+            {
+                custom bool dvrkLeIsaac:graspable = 1
+                custom token dvrkLeIsaac:graspMode = "jaw_fixed_joint"
+                custom bool dvrkLeIsaac:hookPeg = 1
+                custom string dvrkLeIsaac:label = "hook peg 1"
+                custom double dvrkLeIsaac:pegRadius = 0.0045
+                custom bool dvrkLeIsaac:slottedPeg = 1
+                point3f physics:centerOfMass = (0, 0, 0)
+                float3 physics:diagonalInertia = (0.00002, 0.00002, 0.00002)
+                bool physics:kinematicEnabled = 0
+                float physics:mass = 0.035
+                quatf physics:principalAxes = (1, 0, 0, 0)
+                custom bool physxRigidBody:disableGravity = 1
+                double3 xformOp:translate = (-0.02, 0.345, 0.7775000000000001)
+                uniform token[] xformOpOrder = ["xformOp:translate"]
+
+                def Cylinder "Shaft" (
+                    prepend apiSchemas = ["PhysxCollisionAPI", "MaterialBindingAPI", "PhysicsCollisionAPI"]
+                )
+                {
+                    double height = 0.046
+                    rel material:binding = </World/Looks/HookPegBrass>
+                    custom float physxCollision:contactOffset = 0.002
+                    custom float physxCollision:restOffset = 0
+                    double radius = 0.0045
+                    double3 xformOp:translate = (0, 0, 0)
+                    uniform token[] xformOpOrder = ["xformOp:translate"]
+                }
+
+                def Cube "TopSlot" (
+                    prepend apiSchemas = ["MaterialBindingAPI"]
+                )
+                {
+                    rel material:binding = </World/Looks/HookPegHoleDark>
+                    double size = 1
+                    float3 xformOp:scale = (0.0038, 0.0008, 0.01)
+                    double3 xformOp:translate = (0, -0.0048, 0.014)
+                    uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+                }
+            }
+
+            def Xform "HookPeg_2" (
+                prepend apiSchemas = ["PhysxRigidBodyAPI", "PhysicsRigidBodyAPI", "PhysicsMassAPI"]
+            )
+            {
+                custom bool dvrkLeIsaac:graspable = 1
+                custom token dvrkLeIsaac:graspMode = "jaw_fixed_joint"
+                custom bool dvrkLeIsaac:hookPeg = 1
+                custom string dvrkLeIsaac:label = "hook peg 2"
+                custom double dvrkLeIsaac:pegRadius = 0.0045
+                custom bool dvrkLeIsaac:slottedPeg = 1
+                point3f physics:centerOfMass = (0, 0, 0)
+                float3 physics:diagonalInertia = (0.00002, 0.00002, 0.00002)
+                bool physics:kinematicEnabled = 0
+                float physics:mass = 0.035
+                quatf physics:principalAxes = (1, 0, 0, 0)
+                custom bool physxRigidBody:disableGravity = 1
+                double3 xformOp:translate = (0.055, 0.345, 0.7775000000000001)
+                uniform token[] xformOpOrder = ["xformOp:translate"]
+
+                def Cylinder "Shaft" (
+                    prepend apiSchemas = ["PhysxCollisionAPI", "MaterialBindingAPI", "PhysicsCollisionAPI"]
+                )
+                {
+                    double height = 0.046
+                    rel material:binding = </World/Looks/HookPegBrass>
+                    custom float physxCollision:contactOffset = 0.002
+                    custom float physxCollision:restOffset = 0
+                    double radius = 0.0045
+                    double3 xformOp:translate = (0, 0, 0)
+                    uniform token[] xformOpOrder = ["xformOp:translate"]
+                }
+
+                def Cube "TopSlot" (
+                    prepend apiSchemas = ["MaterialBindingAPI"]
+                )
+                {
+                    rel material:binding = </World/Looks/HookPegHoleDark>
+                    double size = 1
+                    float3 xformOp:scale = (0.0038, 0.0008, 0.01)
+                    double3 xformOp:translate = (0, -0.0048, 0.014)
+                    uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+                }
+            }
+
+            def Xform "HookPeg_3" (
+                prepend apiSchemas = ["PhysxRigidBodyAPI", "PhysicsRigidBodyAPI", "PhysicsMassAPI"]
+            )
+            {
+                custom bool dvrkLeIsaac:graspable = 1
+                custom token dvrkLeIsaac:graspMode = "jaw_fixed_joint"
+                custom bool dvrkLeIsaac:hookPeg = 1
+                custom string dvrkLeIsaac:label = "hook peg 3"
+                custom double dvrkLeIsaac:pegRadius = 0.0045
+                custom bool dvrkLeIsaac:slottedPeg = 1
+                point3f physics:centerOfMass = (0, 0, 0)
+                float3 physics:diagonalInertia = (0.00002, 0.00002, 0.00002)
+                bool physics:kinematicEnabled = 0
+                float physics:mass = 0.035
+                quatf physics:principalAxes = (1, 0, 0, 0)
+                custom bool physxRigidBody:disableGravity = 1
+                double3 xformOp:translate = (0.13, 0.345, 0.7775000000000001)
+                uniform token[] xformOpOrder = ["xformOp:translate"]
+
+                def Cylinder "Shaft" (
+                    prepend apiSchemas = ["PhysxCollisionAPI", "MaterialBindingAPI", "PhysicsCollisionAPI"]
+                )
+                {
+                    double height = 0.046
+                    rel material:binding = </World/Looks/HookPegBrass>
+                    custom float physxCollision:contactOffset = 0.002
+                    custom float physxCollision:restOffset = 0
+                    double radius = 0.0045
+                    double3 xformOp:translate = (0, 0, 0)
+                    uniform token[] xformOpOrder = ["xformOp:translate"]
+                }
+
+                def Cube "TopSlot" (
+                    prepend apiSchemas = ["MaterialBindingAPI"]
+                )
+                {
+                    rel material:binding = </World/Looks/HookPegHoleDark>
+                    double size = 1
+                    float3 xformOp:scale = (0.0038, 0.0008, 0.01)
+                    double3 xformOp:translate = (0, -0.0048, 0.014)
+                    uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+                }
+            }
+        }
+    }
+
+    over "Lighting"
+    {
+        def Xform "TaskFill"
+        {
+            float inputs:intensity = 120
+            float3 xformOp:rotateXYZ = (-50, 0, -25)
+            uniform token[] xformOpOrder = ["xformOp:rotateXYZ"]
+        }
+    }
+
+    over "Looks"
+    {
+        def Material "HookPegBoardMat"
+        {
+            token outputs:surface.connect = </World/Looks/HookPegBoardMat/PreviewSurface.outputs:surface>
+
+            def Shader "PreviewSurface"
+            {
+                uniform token info:id = "UsdPreviewSurface"
+                color3f inputs:diffuseColor = (0.14, 0.16, 0.16)
+                float inputs:metallic = 0
+                float inputs:roughness = 0.78
+                token outputs:surface
+            }
+        }
+
+        def Material "HookPegBrass"
+        {
+            token outputs:surface.connect = </World/Looks/HookPegBrass/PreviewSurface.outputs:surface>
+
+            def Shader "PreviewSurface"
+            {
+                uniform token info:id = "UsdPreviewSurface"
+                color3f inputs:diffuseColor = (0.9, 0.58, 0.12)
+                float inputs:metallic = 0.55
+                float inputs:roughness = 0.34
+                token outputs:surface
+            }
+        }
+
+        def Material "HookPegHoleRim"
+        {
+            token outputs:surface.connect = </World/Looks/HookPegHoleRim/PreviewSurface.outputs:surface>
+
+            def Shader "PreviewSurface"
+            {
+                uniform token info:id = "UsdPreviewSurface"
+                color3f inputs:diffuseColor = (0.44, 0.47, 0.44)
+                float inputs:metallic = 0.35
+                float inputs:roughness = 0.38
+                token outputs:surface
+            }
+        }
+
+        def Material "HookPegHoleDark"
+        {
+            token outputs:surface.connect = </World/Looks/HookPegHoleDark/PreviewSurface.outputs:surface>
+
+            def Shader "PreviewSurface"
+            {
+                uniform token info:id = "UsdPreviewSurface"
+                color3f inputs:diffuseColor = (0.012, 0.014, 0.016)
+                float inputs:metallic = 0
+                float inputs:roughness = 0.9
+                token outputs:surface
+            }
+        }
+    }
+}
+
