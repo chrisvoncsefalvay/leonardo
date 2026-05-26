@@ -1874,7 +1874,7 @@ def _translate_op_and_value(prim) -> tuple[Any, tuple[float, float, float]]:
 
 
 def _retarget_robot_fixed_joint_frames(stage, cfg: dict[str, Any], active_sides: tuple[str, ...]) -> None:
-    from pxr import Gf, Sdf, UsdGeom
+    from pxr import Gf, Sdf, Usd, UsdGeom
 
     for side in active_sides:
         arm_cfg = cfg.get("arms", {}).get(side, {})
