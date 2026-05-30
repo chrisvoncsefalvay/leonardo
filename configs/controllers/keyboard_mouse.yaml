@@ -1,0 +1,25 @@
+source_id: keyboard_mouse
+target: PSM1
+frame: psm_base
+mode: joint_position
+step: 0.01
+keys:
+  left:
+    joint: outer_yaw
+    delta: -1.0
+  right:
+    joint: outer_yaw
+    delta: 1.0
+  up:
+    joint: outer_pitch
+    delta: 1.0
+  down:
+    joint: outer_pitch
+    delta: -1.0
+  page_up:
+    joint: insertion
+    delta: 1.0
+  page_down:
+    joint: insertion
+    delta: -1.0
+

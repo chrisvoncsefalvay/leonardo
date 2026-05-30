@@ -1,0 +1,25 @@
+name: dvrk_patient_side
+units:
+  angle: rad
+  length: m
+arms:
+  psm:
+    logical_joints:
+      - outer_yaw
+      - outer_pitch
+      - insertion
+      - tool_roll
+      - wrist_pitch
+      - wrist_yaw
+      - jaw
+    first_supported_instrument: lnd_8mm
+  ecm:
+    logical_joints:
+      - outer_yaw
+      - outer_pitch
+      - insertion
+      - roll
+  suj:
+    teleoperation_motion: false
+milestone: 0
+
