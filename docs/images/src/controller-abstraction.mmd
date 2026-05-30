@@ -1,0 +1,24 @@
+flowchart LR
+    Keyboard[Keyboard mouse]
+    SpaceMouse[SpaceMouse]
+    XR[XR controllers]
+    SO101[SO-101 leaders]
+    Policy[Learned policy]
+    Network[UDP ROS2 client]
+
+    Intent[ControlIntent]
+    Resolver[Command resolver]
+    Model[dVRK patient-side model]
+    Command[RobotCommand]
+    Isaac[Isaac articulation]
+
+    Keyboard --> Intent
+    SpaceMouse --> Intent
+    XR --> Intent
+    SO101 --> Intent
+    Policy --> Intent
+    Network --> Intent
+    Intent --> Resolver
+    Resolver --> Model
+    Model --> Command
+    Command --> Isaac

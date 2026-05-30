@@ -1,0 +1,19 @@
+flowchart LR
+    D1[disk 1]
+    D2[disk 2]
+    D3[disk 3]
+    D4[disk 4]
+    Matrix[4 by 4 coupling matrix C]
+    Roll[roll]
+    Pitch[pitch]
+    Yaw[yaw]
+    Grip[grip jaw]
+
+    D1 --> Matrix
+    D2 --> Matrix
+    D3 --> Matrix
+    D4 --> Matrix
+    Matrix --> Roll
+    Matrix --> Pitch
+    Matrix --> Yaw
+    Matrix --> Grip

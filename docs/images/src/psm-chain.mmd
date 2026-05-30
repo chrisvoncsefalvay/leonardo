@@ -1,0 +1,13 @@
+flowchart LR
+    Base[PSM base]
+    Yaw[outer_yaw q1]
+    Pitch[outer_pitch q2]
+    Insert[insertion q3]
+    Roll[tool_roll q4]
+    WPitch[wrist_pitch q5]
+    WYaw[wrist_yaw q6]
+    Tip[tool control point]
+    Jaw[jaw signal]
+
+    Base --> Yaw --> Pitch --> Insert --> Roll --> WPitch --> WYaw --> Tip
+    WYaw -. tool coupling .-> Jaw

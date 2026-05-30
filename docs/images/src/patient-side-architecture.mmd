@@ -1,0 +1,17 @@
+flowchart LR
+    Cart[Patient-side cart]
+    SUJ[Setup joints]
+    PSM1[PSM1 active arm]
+    PSM2[PSM2 active arm]
+    ECM[ECM active arm]
+    LND1[8 mm Large Needle Driver]
+    LND2[8 mm Large Needle Driver]
+    Scope[Stereo endoscope]
+
+    Cart --> SUJ
+    SUJ --> PSM1
+    SUJ --> PSM2
+    SUJ --> ECM
+    PSM1 --> LND1
+    PSM2 --> LND2
+    ECM --> Scope

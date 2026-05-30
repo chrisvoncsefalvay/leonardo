@@ -1,0 +1,10 @@
+flowchart LR
+    Base[ECM base]
+    Yaw[outer_yaw q1]
+    Pitch[outer_pitch q2]
+    Insert[insertion q3]
+    Roll[roll q4]
+    Endoscope[zero degree stereo endoscope]
+    Camera[ECM camera/control frame]
+
+    Base --> Yaw --> Pitch --> Insert --> Roll --> Endoscope --> Camera

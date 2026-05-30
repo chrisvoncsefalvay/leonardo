@@ -1,0 +1,11 @@
+flowchart LR
+    World[world]
+    Cart[cart]
+    SUJ[SUJ arm i]
+    Base[active arm base]
+    Active[PSM or ECM active chain]
+
+    World -->|T_world_cart| Cart
+    Cart -->|T_cart_suj_arm_i q_suj_i| SUJ
+    SUJ -->|T_suj_arm_i_active_arm_base| Base
+    Base --> Active
